@@ -617,6 +617,59 @@
       ]
     },
     {
+      "type": "sibling_product_swatches",
+      "name": "Sibling product swatches",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Colour"
+        },
+        {
+          "type": "text",
+          "id": "group_metafield",
+          "label": "Sibling group metafield",
+          "default": "custom.product_sibling_group"
+        },
+        {
+          "type": "text",
+          "id": "colour_metafield",
+          "label": "Swatch colour metafield",
+          "default": "custom.swatch_colour"
+        },
+        {
+          "type": "text",
+          "id": "image_metafield",
+          "label": "Swatch image metafield",
+          "default": "custom.swatch_image"
+        },
+        {
+          "type": "text",
+          "id": "name_metafield",
+          "label": "Colour name metafield (optional)",
+          "info": "Namespace and key, for example custom.colour_name. Falls back to product title."
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Swatch style",
+          "options": [
+            {
+              "value": "swatch",
+              "label": "Swatch"
+            },
+            {
+              "value": "swatch_underline",
+              "label": "Underlined swatch"
+            }
+          ],
+          "default": "swatch"
+        }
+      ]
+    },
+    {
       "type": "product_variations",
       "name": "t:sections.main_product.blocks.product_variations.name",
       "settings": [

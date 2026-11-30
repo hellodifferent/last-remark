@@ -1,0 +1,76 @@
+{%- liquid
+  assign group_parts = block.settings.group_metafield | split: '.'
+  assign colour_parts = block.settings.colour_metafield | split: '.'
+  assign image_parts = block.settings.image_metafield | split: '.'
+  assign name_parts = block.settings.name_metafield | split: '.'
+  assign group = product.metafields[group_parts.first][group_parts.last].value
+  assign siblings = group.products.value
+  assign contains_current = false
+  assign sibling_count = 0
+
+  for sibling in siblings
+    if sibling.url != blank
+      assign sibling_count = sibling_count | plus: 1
+      if sibling.id == product.id
+        assign contains_current = true
+      endif
+    endif
+  endfor
+
+  assign current_name = product.title
+  if name_parts.size == 2
+    assign current_name = product.metafields[name_parts.first][name_parts.last].value | default: product.title
+  endif
+-%}
+
+{%- if contains_current and sibling_count > 1 -%}
+  <div class="variant-picker v-stack gap-4">
+    <div class="variant-picker__option v-stack gap-2">
+      {%- if block.settings.label != blank -%}
+        <div class="h-stack gap-1">
+          <p class="text-subdued">{{ block.settings.label | escape }}:</p>
+          <span>{{ current_name | escape }}</span>
+        </div>
+      {%- endif -%}
+      <div class="variant-picker__option-values h-stack gap-2.5 wrap" role="group" aria-label="{{ block.settings.label | default: 'Colour' | escape }}">
+        {%- for sibling in siblings -%}
+          {%- if sibling.url == blank -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign swatch_colour = sibling.metafields[colour_parts.first][colour_parts.last].value
+            assign swatch_file = sibling.metafields[image_parts.first][image_parts.last].value
+            assign swatch_image = swatch_file.preview_image
+            if swatch_image == blank and swatch_file.media_type == 'image'
+              assign swatch_image = swatch_file
+            endif
+            assign sibling_name = sibling.title
+            if name_parts.size == 2
+              assign sibling_name = sibling.metafields[name_parts.first][name_parts.last].value | default: sibling.title
+            endif
+            assign swatch_style = ''
+            if swatch_image != blank
+              assign image_url = swatch_image | image_url: width: 96
+              assign swatch_style = '--swatch-background: url(' | append: image_url | append: ')'
+            elsif swatch_colour != blank
+              assign swatch_style = '--swatch-background: linear-gradient(to right, ' | append: swatch_colour | append: ', ' | append: swatch_colour | append: ')'
+            endif
+          -%}
+          {%- if swatch_style != blank -%}
+            <a href="{{ sibling.url | escape }}"
+              class="color-swatch border {% if block.settings.style == 'swatch_underline' %}color-swatch--underline{% endif %} {% if settings.round_color_swatches %}rounded-full{% endif %} {% if sibling.id == product.id %}is-selected{% endif %}"
+              style="{{ swatch_style | escape }}"
+              data-tooltip="{{ sibling_name | escape }}"
+              {% if sibling.id == product.id %}aria-current="page"{% endif %}>
+              <span class="sr-only">{{ sibling_name | escape }}</span>
+            </a>
+          {%- else -%}
+            <a href="{{ sibling.url | escape }}" class="block-swatch {% if sibling.id == product.id %}is-selected{% endif %}" {% if sibling.id == product.id %}aria-current="page"{% endif %}>
+              {{- sibling_name | escape -}}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="text-subdued">Assign a sibling group containing this product and at least one other published product to display swatches.</p>
+{%- endif -%}
