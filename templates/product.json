@@ -54,6 +54,17 @@
             "text": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit consectetur ducimus</p>"
           }
         },
+        "sibling_product_swatches_zjxQC7": {
+          "type": "sibling_product_swatches",
+          "settings": {
+            "label": "Colour",
+            "group_metafield": "custom.product_sibling_group",
+            "colour_metafield": "custom.swatch_colour",
+            "image_metafield": "custom.swatch_image",
+            "name_metafield": "",
+            "style": "swatch"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -144,6 +155,7 @@
         "description",
         "disclosures",
         "text_jHcmRi",
+        "sibling_product_swatches_zjxQC7",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
