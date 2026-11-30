@@ -232,6 +232,9 @@
                   size_chart_page: block.settings.size_chart_page -%}
             {%- endif -%}
 
+          {%- when 'sibling_product_swatches' -%}
+            {%- render 'sibling-product-swatches', product: product, block: block -%}
+
           {%- when 'product_variations' -%}
             {%- liquid
               assign contains_product = false
