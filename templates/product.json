@@ -48,6 +48,12 @@
             "show_below_gallery": false
           }
         },
+        "text_jHcmRi": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Share some content to your customers about your products.</p>"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -75,6 +81,50 @@
             "payment_button_text_color": ""
           }
         },
+        "accordion_NHcnfa": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": false,
+            "icon": "none",
+            "title": "Description",
+            "content": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit consectetur ducimus est in mollitia quo sunt amet nihil commodo qui non voluptas duis nobis eos in blanditiis nisi voluptatum laboris et incididunt sint cupidatat culpa quidem blanditiis quo accusamus optio culpa blanditiis nihil voluptas enim soluta pariatur sint illum non rerum.</p>",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_cia69x": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": false,
+            "icon": "none",
+            "title": "Product Details",
+            "content": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit consectetur ducimus est in mollitia quo sunt amet nihil commodo qui non voluptas duis nobis eos in blanditiis nisi voluptatum laboris et incididunt sint cupidatat culpa quidem blanditiis quo accusamus optio culpa blanditiis nihil voluptas enim soluta pariatur sint illum non rerum.</p>",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_9Xp7LQ": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": false,
+            "icon": "none",
+            "title": "Materials & Care",
+            "content": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit consectetur ducimus est in mollitia quo sunt amet nihil commodo qui non voluptas duis nobis eos in blanditiis nisi voluptatum laboris et incididunt sint cupidatat culpa quidem blanditiis quo accusamus optio culpa blanditiis nihil voluptas enim soluta pariatur sint illum non rerum.</p>",
+            "liquid": "",
+            "page": ""
+          }
+        },
+        "accordion_w9XddQ": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": false,
+            "icon": "none",
+            "title": "Shipping & Returns",
+            "content": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit consectetur ducimus est in mollitia quo sunt amet nihil commodo qui non voluptas duis nobis eos in blanditiis nisi voluptatum laboris et incididunt sint cupidatat culpa quidem blanditiis quo accusamus optio culpa blanditiis nihil voluptas enim soluta pariatur sint illum non rerum.</p>",
+            "liquid": "",
+            "page": ""
+          }
+        },
         "complementary_products": {
           "type": "complementary_products",
           "settings": {
@@ -93,9 +143,14 @@
         "separator",
         "description",
         "disclosures",
+        "text_jHcmRi",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "accordion_NHcnfa",
+        "accordion_cia69x",
+        "accordion_9Xp7LQ",
+        "accordion_w9XddQ",
         "complementary_products"
       ],
       "settings": {
