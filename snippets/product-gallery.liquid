@@ -26,7 +26,7 @@
 
   @media screen and (min-width: 1000px) {
     #shopify-section-{{ section.id }} {
-      {%- if desktop_layout == 'carousel_thumbnails_left' or desktop_layout == 'grid' -%}
+      {%- if desktop_layout == 'carousel_thumbnails_left' -%}
         /* Thumbnails on the left */
         --product-gallery-flex-direction: row-reverse;
         --product-gallery-thumbnail-list-grid-auto-flow: row;
@@ -180,6 +180,9 @@
                 NOTE: for the product gallery, the autoplay does not work in a similar way. It is always false at the product level,
                 and the product-gallery component itself will autoplay (if needed)
               {%- endcomment -%}
+              {%- if desktop_layout == 'grid' and media.media_type == 'video' -%}
+                <editorial-gallery-video>
+                  <div class="editorial-gallery-video__mobile">
               {%- render 'media',
                 media: media,
                 sizes: sizes,
@@ -191,6 +194,30 @@
                 group: 'product',
                 product: product
               -%}
+                  </div>
+                  <template>
+                    {{- media | video_tag: controls: false, playsinline: true, muted: true, loop: enable_video_looping, preload: 'metadata', image_size: '1200x' -}}
+                  </template>
+                  <div class="editorial-gallery-video__desktop" style="aspect-ratio: {{ media.aspect_ratio }}">
+                    <button type="button" class="editorial-gallery-video__toggle" aria-label="Play video">
+                      <svg class="editorial-gallery-video__play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.5 13 8 5 13.5Z"/></svg>
+                      <svg class="editorial-gallery-video__pause" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 3h2v10h-2zM9.5 3h2v10h-2z"/></svg>
+                    </button>
+                  </div>
+                </editorial-gallery-video>
+              {%- else -%}
+              {%- render 'media',
+                media: media,
+                sizes: sizes,
+                preload: preload,
+                controls: true,
+                playsinline: true,
+                muted: enable_media_autoplay,
+                loop: enable_video_looping,
+                group: 'product',
+                product: product
+              -%}
+              {%- endif -%}
             </div>
           {%- endfor -%}
         {%- else -%}
@@ -263,7 +290,7 @@
         assign show_thumbnails_mobile = true
       endif
 
-      if desktop_layout contains 'thumbnails' or desktop_layout == 'grid'
+      if desktop_layout contains 'thumbnails'
         assign show_thumbnails_desktop = true
       endif
     -%}
