@@ -8547,3 +8547,33 @@ ul {
 .footer__block--newsletter > .v-stack {
   gap: .5rem;
 }
+
+@media screen and (min-width: 1000px) {
+  .footer__block-list:has(.footer__block--newsletter) {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    column-gap: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  .footer__block-list:has(.footer__block--newsletter) .footer__block {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .footer__block-list:has(.footer__block--newsletter) .footer__block--text {
+    flex: 1 1 32%;
+    max-width: 34rem;
+    margin-inline-end: clamp(1rem, 2vw, 3rem);
+  }
+
+  .footer__block-list:has(.footer__block--newsletter) .footer__block--links {
+    flex: 0 1 7rem;
+    max-width: 9rem;
+  }
+
+  .footer__block-list .footer__block--newsletter {
+    flex: 0 1 30%;
+    max-width: 27rem;
+    margin-inline-start: auto;
+  }
+}
