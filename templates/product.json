@@ -57,11 +57,15 @@
         "sibling_product_swatches_zjxQC7": {
           "type": "sibling_product_swatches",
           "settings": {
+            "show_label": false,
+            "swatch_source": "colour",
             "label": "Colour",
             "group_metafield": "custom.product_sibling_group",
+            "products_key": "products",
             "colour_metafield": "custom.swatch_colour",
             "image_metafield": "custom.swatch_image",
             "name_metafield": "",
+            "swatch_size": 40,
             "style": "swatch"
           }
         },
