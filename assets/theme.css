@@ -1520,7 +1520,7 @@ shopify-accelerated-checkout, shopify-accelerated-checkout-cart {
 }
 
 .shopify-section:not(:first-child) .bordered-section {
-  border-block-start-width: 1px;
+  border-block-start: 1px solid #000;
 }
 
 .shopify-section:not(:has(.section-spacing)) + .shopify-section {
