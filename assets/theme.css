@@ -8437,7 +8437,7 @@ ul {
 .mega-menu--blocks .mega-menu__blocks {
   display: grid;
   grid-template-columns: repeat(var(--mega-menu-column-count), minmax(0, 1fr));
-  gap: 2rem;
+  gap: 1rem .75rem;
   flex: 1;
   min-width: 0;
 }
@@ -8451,7 +8451,7 @@ ul {
 
 .mega-menu__blocks .mega-menu__linklist {
   display: grid;
-  gap: .75rem;
+  gap: .25rem;
 }
 
 .mega-menu__blocks .mega-menu__linklist > * {
@@ -8476,10 +8476,22 @@ ul {
 .mega-menu__blocks--sidebar {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 1rem;
-  margin-block-start: 1.25rem;
+  gap: 1rem .5rem;
+  margin-block-start: .75rem;
 }
 
 .mega-menu__blocks--sidebar .mega-menu__block-links {
   grid-column: 1 / -1;
+}
+
+.mega-menu__blocks .mega-menu__block-links {
+  gap: .5rem;
+}
+
+.mega-menu__blocks .mega-menu__linklist .v-stack {
+  gap: .25rem;
+}
+
+.mega-menu__blocks .mega-menu__block-image {
+  gap: .375rem;
 }

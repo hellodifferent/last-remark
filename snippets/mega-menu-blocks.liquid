@@ -65,7 +65,7 @@
         {%- assign image_alt = menu_block.settings.image.alt | default: menu_block.settings.heading | default: link.title -%}
         {%- capture image_content -%}
           <div class="mega-menu__image overflow-hidden">
-            {{- menu_block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: image_sizes, widths: '200,315,450,630,945,1260,1600', alt: image_alt, class: 'zoom-image group-hover:zoom' -}}
+            {{- menu_block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: image_sizes, widths: '200,315,450,630,945,1260,1600', alt: image_alt -}}
           </div>
           {%- if menu_block.settings.heading != blank -%}
             <p>{{ menu_block.settings.heading | escape }}</p>
