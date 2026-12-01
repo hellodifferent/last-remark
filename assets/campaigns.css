@@ -73,3 +73,26 @@
     margin-block-end: 3rem;
   }
 }
+
+.campaign-article__image, .campaign-article__cover {
+  aspect-ratio: .7;
+  overflow: hidden;
+}
+
+.campaign-article__image > editorial-gallery-video,
+.campaign-article__image .editorial-gallery-video__mobile,
+.campaign-article__image .editorial-gallery-video__desktop,
+.campaign-article__image video-media {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: .7;
+}
+
+.campaign-article__image img,
+.campaign-article__image video,
+.campaign-article__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
