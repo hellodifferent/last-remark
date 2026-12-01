@@ -8539,3 +8539,11 @@ ul {
   background: transparent;
   cursor: pointer;
 }
+
+.footer__block--links ul.v-stack {
+  gap: .125rem;
+}
+
+.footer__block--newsletter > .v-stack {
+  gap: .5rem;
+}
