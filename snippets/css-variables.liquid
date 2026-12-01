@@ -115,9 +115,9 @@
     --input-border-radius: {{ settings.input_border_radius | divided_by: 16.0 }}rem;
 
     /* Box shadow */
-    --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.05);
-    --shadow: 0 5px 15px rgb(0 0 0 / 0.05);
-    --shadow-md: 0 5px 30px rgb(0 0 0 / 0.05);
+    --shadow-sm: 0 2px 8px rgb(32 30 30 / 0.05);
+    --shadow: 0 5px 15px rgb(32 30 30 / 0.05);
+    --shadow-md: 0 5px 30px rgb(32 30 30 / 0.05);
     --shadow-block: {{ settings.block_shadow_horizontal_offset }}px {{ settings.block_shadow_vertical_offset }}px {{ settings.block_shadow_blur }}px rgb(var(--text-primary) / {{ settings.block_shadow_opacity | divided_by: 100.0 }});
 
     /* Product card */
@@ -190,7 +190,7 @@
     {%- assign error_background = settings.error_color | color_mix: '#ffffff', 24 -%}
 
     /* Overlay used for modal */
-    --page-overlay: 0 0 0 / 0.4;
+    --page-overlay: 32 30 30 / 0.4;
 
     /* We use the first scheme background as default */
     --page-background: {{ settings.color_schemes[0].settings.background.rgb }};
@@ -198,11 +198,11 @@
     /* Product colors */
     --on-sale-text: {{ settings.product_on_sale_accent.rgb }};
     --on-sale-badge-background: {{ settings.product_on_sale_accent.rgb }};
-    --on-sale-badge-text: {% if product_on_sale_accent_brightness < 150 %}255 255 255{% else %}0 0 0 / 0.65{% endif %};
+    --on-sale-badge-text: {% if product_on_sale_accent_brightness < 150 %}255 255 255{% else %}32 30 30 / 0.65{% endif %};
     --sold-out-badge-background: {{ settings.product_sold_out_badge_background.rgb }};
-    --sold-out-badge-text: {% if product_sold_out_badge_brightness < 150 %}255 255 255{% else %}0 0 0 / 0.65{% endif %};
+    --sold-out-badge-text: {% if product_sold_out_badge_brightness < 150 %}255 255 255{% else %}32 30 30 / 0.65{% endif %};
     --custom-badge-background: {{ settings.product_custom_badge_background.rgb }};
-    --custom-badge-text: {% if product_custom_badge_brightness < 150 %}255 255 255{% else %}0 0 0 / 0.65{% endif %};
+    --custom-badge-text: {% if product_custom_badge_brightness < 150 %}255 255 255{% else %}32 30 30 / 0.65{% endif %};
     --star-color: {{ settings.product_rating_color.rgb }};
 
     /* Status colors */

@@ -12,10 +12,10 @@
     "icon_stroke_width": 1,
     "section_vertical_spacing": "xl",
     "modal_color_scheme": "scheme-1",
-    "product_rating_color": "#1c1c1c",
+    "product_rating_color": "#201e1e",
     "product_on_sale_accent": "#e32c2b",
     "product_sold_out_badge_background": "#efefef",
-    "product_custom_badge_background": "#1c1c1c",
+    "product_custom_badge_background": "#201e1e",
     "success_color": "#307a07",
     "warning_color": "#ed8a00",
     "error_color": "#cb2b2b",
@@ -46,33 +46,33 @@
         "settings": {
           "background": "#ffffff",
           "background_gradient": "",
-          "text_color": "#000000",
-          "primary_button_background": "#000000",
+          "text_color": "#201e1e",
+          "primary_button_background": "#201e1e",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "#ffffff",
-          "circle_button_icon": "#000000"
+          "circle_button_icon": "#201e1e"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#000000",
+          "background": "#201e1e",
           "background_gradient": "",
           "text_color": "#ffffff",
           "primary_button_background": "#ffffff",
-          "primary_button_text_color": "#000000",
+          "primary_button_text_color": "#201e1e",
           "circle_button_background": "#ffffff",
-          "circle_button_icon": "#000000"
+          "circle_button_icon": "#201e1e"
         }
       },
       "scheme-3": {
         "settings": {
           "background": "#f8f7f5",
           "background_gradient": "",
-          "text_color": "#000000",
-          "primary_button_background": "#000000",
+          "text_color": "#201e1e",
+          "primary_button_background": "#201e1e",
           "primary_button_text_color": "#ffffff",
           "circle_button_background": "#ffffff",
-          "circle_button_icon": "#000000"
+          "circle_button_icon": "#201e1e"
         }
       },
       "scheme-4": {
@@ -81,9 +81,9 @@
           "background_gradient": "",
           "text_color": "#ffffff",
           "primary_button_background": "#ffffff",
-          "primary_button_text_color": "#1c1c1c",
+          "primary_button_text_color": "#201e1e",
           "circle_button_background": "#ffffff",
-          "circle_button_icon": "#1c1c1c"
+          "circle_button_icon": "#201e1e"
         }
       },
       "scheme-5": {
@@ -92,9 +92,20 @@
           "background_gradient": "",
           "text_color": "#ffffff",
           "primary_button_background": "#ffffff",
-          "primary_button_text_color": "#1c1c1c",
+          "primary_button_text_color": "#201e1e",
           "circle_button_background": "#ffffff",
-          "circle_button_icon": "#1c1c1c"
+          "circle_button_icon": "#201e1e"
+        }
+      },
+      "scheme-footer": {
+        "settings": {
+          "background": "#f6f6ee",
+          "background_gradient": "",
+          "text_color": "#201e1e",
+          "primary_button_background": "#201e1e",
+          "primary_button_text_color": "#f6f6ee",
+          "circle_button_background": "#f6f6ee",
+          "circle_button_icon": "#201e1e"
         }
       }
     }
@@ -112,31 +123,31 @@
         "scheme-1": {
           "settings": {
             "background": "#efefef",
-            "text_color": "#1c1c1c",
-            "primary_button_background": "#1c1c1c",
+            "text_color": "#201e1e",
+            "primary_button_background": "#201e1e",
             "primary_button_text_color": "#ffffff",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-2": {
           "settings": {
             "background": "#ffffff",
-            "text_color": "#1c1c1c",
-            "primary_button_background": "#1c1c1c",
+            "text_color": "#201e1e",
+            "primary_button_background": "#201e1e",
             "primary_button_text_color": "#ffffff",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#1c1c1c",
+            "background": "#201e1e",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-4": {
@@ -144,9 +155,9 @@
             "background": "rgba(0,0,0,0)",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-5": {
@@ -154,19 +165,19 @@
             "background": "rgba(0,0,0,0)",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         }
       },
       "success_color": "#307a07",
       "warning_color": "#ed8a00",
       "error_color": "#cb2b2b",
-      "product_rating_color": "#1c1c1c",
+      "product_rating_color": "#201e1e",
       "product_on_sale_accent": "#e32c2b",
       "product_sold_out_badge_background": "#efefef",
-      "product_custom_badge_background": "#1c1c1c"
+      "product_custom_badge_background": "#201e1e"
     },
     "Couture": {
       "section_vertical_spacing": "md",
@@ -183,7 +194,7 @@
             "primary_button_background": "#5c5c5c",
             "primary_button_text_color": "#ffffff",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-2": {
@@ -198,12 +209,12 @@
         },
         "scheme-3": {
           "settings": {
-            "background": "#1c1c1c",
+            "background": "#201e1e",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-4": {
@@ -211,9 +222,9 @@
             "background": "rgba(0,0,0,0)",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-5": {
@@ -221,19 +232,19 @@
             "background": "rgba(0,0,0,0)",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         }
       },
       "success_color": "#307a07",
       "warning_color": "#ed8a00",
       "error_color": "#cb2b2b",
-      "product_rating_color": "#1c1c1c",
+      "product_rating_color": "#201e1e",
       "product_on_sale_accent": "#e32c2b",
       "product_sold_out_badge_background": "#efefef",
-      "product_custom_badge_background": "#1c1c1c"
+      "product_custom_badge_background": "#201e1e"
     },
     "Vogue": {
       "section_vertical_spacing": "xs",
@@ -249,7 +260,7 @@
             "text_color": "#303030",
             "primary_button_background": "#f5db8b",
             "primary_button_text_color": "#303030",
-            "circle_button_background": "#1c1c1c",
+            "circle_button_background": "#201e1e",
             "circle_button_icon": "#f5db8b"
           }
         },
@@ -259,18 +270,18 @@
             "text_color": "#303030",
             "primary_button_background": "#f5db8b",
             "primary_button_text_color": "#303030",
-            "circle_button_background": "#1c1c1c",
+            "circle_button_background": "#201e1e",
             "circle_button_icon": "#f5db8b"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#1c1c1c",
+            "background": "#201e1e",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-4": {
@@ -278,9 +289,9 @@
             "background": "rgba(0,0,0,0)",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-5": {
@@ -288,27 +299,27 @@
             "background": "rgba(0,0,0,0)",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         }
       },
       "success_color": "#307a07",
       "warning_color": "#ed8a00",
       "error_color": "#cb2b2b",
-      "product_rating_color": "#1c1c1c",
+      "product_rating_color": "#201e1e",
       "product_on_sale_accent": "#e32c2b",
       "product_sold_out_badge_background": "#efefef",
-      "product_custom_badge_background": "#1c1c1c"
+      "product_custom_badge_background": "#201e1e"
     },
     "Strass": {
       "icon_stroke_width": 1,
       "section_vertical_spacing": "xl",
-      "product_rating_color": "#1c1c1c",
+      "product_rating_color": "#201e1e",
       "product_on_sale_accent": "#e32c2b",
       "product_sold_out_badge_background": "#efefef",
-      "product_custom_badge_background": "#1c1c1c",
+      "product_custom_badge_background": "#201e1e",
       "success_color": "#307a07",
       "warning_color": "#ed8a00",
       "error_color": "#cb2b2b",
@@ -337,11 +348,11 @@
           "settings": {
             "background": "#ffffff",
             "background_gradient": "",
-            "text_color": "#1c1c1c",
-            "primary_button_background": "#1c1c1c",
+            "text_color": "#201e1e",
+            "primary_button_background": "#201e1e",
             "primary_button_text_color": "#ffffff",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-3": {
@@ -361,9 +372,9 @@
             "background_gradient": "",
             "text_color": "#fdfdfc",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-5": {
@@ -372,9 +383,9 @@
             "background_gradient": "",
             "text_color": "#fdfdfc",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         }
       }
@@ -383,10 +394,10 @@
       "icon_stroke_width": 1,
       "section_vertical_spacing": "xl",
       "modal_color_scheme": "scheme-1",
-      "product_rating_color": "#1c1c1c",
+      "product_rating_color": "#201e1e",
       "product_on_sale_accent": "#e32c2b",
       "product_sold_out_badge_background": "#efefef",
-      "product_custom_badge_background": "#1c1c1c",
+      "product_custom_badge_background": "#201e1e",
       "success_color": "#307a07",
       "warning_color": "#ed8a00",
       "error_color": "#cb2b2b",
@@ -405,33 +416,33 @@
           "settings": {
             "background": "#ffffff",
             "background_gradient": "",
-            "text_color": "#000000",
-            "primary_button_background": "#000000",
+            "text_color": "#201e1e",
+            "primary_button_background": "#201e1e",
             "primary_button_text_color": "#ffffff",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#000000"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#000000",
+            "background": "#201e1e",
             "background_gradient": "",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#000000",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#000000"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-3": {
           "settings": {
             "background": "#f8f7f5",
             "background_gradient": "",
-            "text_color": "#000000",
-            "primary_button_background": "#000000",
+            "text_color": "#201e1e",
+            "primary_button_background": "#201e1e",
             "primary_button_text_color": "#ffffff",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#000000"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-4": {
@@ -440,9 +451,9 @@
             "background_gradient": "",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         },
         "scheme-5": {
@@ -450,9 +461,9 @@
             "background": "rgba(0,0,0,0)",
             "text_color": "#ffffff",
             "primary_button_background": "#ffffff",
-            "primary_button_text_color": "#1c1c1c",
+            "primary_button_text_color": "#201e1e",
             "circle_button_background": "#ffffff",
-            "circle_button_icon": "#1c1c1c"
+            "circle_button_icon": "#201e1e"
           }
         }
       }

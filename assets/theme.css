@@ -1374,7 +1374,7 @@ shopify-accelerated-checkout, shopify-accelerated-checkout-cart {
 }
 
 :-webkit-autofill ~ .floating-label {
-  color: #000;
+  color: #201e1e;
 }
 
 :-webkit-any(:-webkit-any(.input, .textarea):not(:placeholder-shown) ~ .floating-label, :-webkit-any(.input, .textarea, .select):-webkit-autofill ~ .floating-label, .select:valid ~ .floating-label) {
@@ -3005,7 +3005,7 @@ tr[onclick]:hover {
 
 .branding-colors--snapchat {
   --branding-background: 255 252 0;
-  --branding-color: 0 0 0;
+  --branding-color: 32 30 30;
 }
 
 .branding-colors--tumblr {
@@ -3034,7 +3034,7 @@ tr[onclick]:hover {
 }
 
 .branding-colors--21buttons {
-  --branding-background: 0 0 0;
+  --branding-background: 32 30 30;
   --branding-color: 255 255 255;
 }
 
@@ -7382,7 +7382,7 @@ shopify-account::part(signed-out-avatar) {
   z-index: 9999;
   clip: auto;
   color: #fff;
-  background: #000;
+  background: #201e1e;
   width: auto;
   height: auto;
   padding: 6px 12px;
@@ -7528,7 +7528,7 @@ shopify-account::part(signed-out-avatar) {
 
 .with-overlay:after {
   content: "";
-  background: var(--gradient-overlay, rgb(var(--overlay, 0 0 0 / .3)));
+  background: var(--gradient-overlay, rgb(var(--overlay, 32 30 30 / .3)));
   pointer-events: none;
   border-radius: inherit;
   position: absolute;
