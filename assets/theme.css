@@ -4928,7 +4928,7 @@ product-rerender {
 
   .footer__block--text {
     flex-basis: 14rem;
-    max-width: 24rem;
+    max-width: var(--footer-text-max-width, 24rem);
   }
 
   .footer__accordion-group {
@@ -8562,7 +8562,7 @@ ul {
 
   .footer__block-list:has(.footer__block--newsletter) .footer__block--text {
     flex: 1 1 32%;
-    max-width: 34rem;
+    max-width: var(--footer-text-max-width, 34rem);
     margin-inline-end: clamp(1rem, 2vw, 3rem);
   }
 
@@ -8576,4 +8576,8 @@ ul {
     max-width: 27rem;
     margin-inline-start: auto;
   }
+}
+
+.footer__block--text {
+  max-width: min(100%, var(--footer-text-max-width, 34rem));
 }

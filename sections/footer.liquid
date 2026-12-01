@@ -169,7 +169,7 @@
               -%}
 
               {%- capture current_block -%}
-                <div class="footer__block footer__block--{{ block.type | remove_first: '@' }}" {{ block.shopify_attributes }}>
+                <div class="footer__block footer__block--{{ block.type | remove_first: '@' }}"{% if block.type == 'text' %} style="--footer-text-max-width: {{ block.settings.max_width | default: 540 }}px"{% endif %} {{ block.shopify_attributes }}>
                   {{- block_content -}}
                 </div>
               {%- endcapture -%}
@@ -366,6 +366,16 @@
       "type": "text",
       "name": "t:sections.footer.blocks.text.name",
       "settings": [
+        {
+          "type": "range",
+          "id": "max_width",
+          "label": "Maximum width",
+          "min": 160,
+          "max": 800,
+          "step": 20,
+          "unit": "px",
+          "default": 540
+        },
         {
           "type": "image_picker",
           "id": "image",

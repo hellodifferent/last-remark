@@ -1,8 +1,10 @@
 {{- 'campaigns.css' | asset_url | stylesheet_tag -}}
 {%- liquid
   assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5
-  assign gallery = article.metafields.custom.campaign_images.value
+  assign gallery = article.metafields.custom.gallery.value
   assign gallery_images = gallery | where: 'media_type', 'image'
+  assign gallery_videos = gallery | where: 'media_type', 'video'
+  assign gallery_count = gallery_images.size | plus: gallery_videos.size
 -%}
 <article class="campaign-article section-spacing section-spacing--tight color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }}" style="--campaign-gap: {{ section.settings.grid_gap }}px; --campaign-body-width: {{ section.settings.body_width }}px">
   <header class="campaign-article__header container v-stack gap-4 text-center">
@@ -16,19 +18,25 @@
       </div>
     {%- endif -%}
   </header>
-  {%- if gallery_images.size > 0 -%}
+  {%- if gallery_count > 0 -%}
     <div class="campaign-article__gallery {% unless section.settings.full_bleed %}container{% endunless %}">
-      {%- for gallery_image in gallery_images -%}
+      {%- for gallery_media in gallery -%}
         {%- liquid
           assign image_loading = 'lazy'
           if forloop.index <= 2
             assign image_loading = 'eager'
           endif
-          assign image_alt = gallery_image.alt | default: article.title
+          assign image_alt = gallery_media.alt | default: article.title
         -%}
-        <div class="campaign-article__image">
-          {{- gallery_image.preview_image | image_url: width: 2000 | image_tag: loading: image_loading, sizes: '(min-width: 700px) 50vw, 100vw', widths: '320,480,640,800,1000,1200,1600,2000', alt: image_alt -}}
-        </div>
+        {%- if gallery_media.media_type == 'image' -%}
+          <div class="campaign-article__image">
+            {{- gallery_media.preview_image | image_url: width: 2000 | image_tag: loading: image_loading, sizes: '(min-width: 700px) 50vw, 100vw', widths: '320,480,640,800,1000,1200,1600,2000', alt: image_alt -}}
+          </div>
+        {%- elsif gallery_media.media_type == 'video' -%}
+          <div class="campaign-article__image">
+            {%- render 'editorial-gallery-video', media: gallery_media, sizes: '(min-width: 700px) 50vw, 100vw', loop: section.settings.loop_videos, muted: false, group: 'campaign' -%}
+          </div>
+        {%- endif -%}
       {%- endfor -%}
     </div>
   {%- elsif section.settings.show_cover_fallback and article.image != blank -%}
@@ -64,19 +72,105 @@
 {
   "name": "Campaign article",
   "tag": "section",
-  "enabled_on": {"templates": ["article"]},
+  "enabled_on": {
+    "templates": [
+      "article"
+    ]
+  },
   "settings": [
-    {"type": "color_scheme", "id": "color_scheme", "label": "t:global.colors.scheme", "default": "scheme-1"},
-    {"type": "select", "id": "heading_style", "label": "Heading size", "options": [{"value":"h1","label":"Large"},{"value":"h2","label":"Medium"},{"value":"h3","label":"Small"}], "default": "h2"},
-    {"type": "checkbox", "id": "show_excerpt", "label": "Show excerpt below heading", "default": true},
-    {"type": "checkbox", "id": "show_body", "label": "Show article body before images", "default": true},
-    {"type": "checkbox", "id": "center_body", "label": "Centre article body", "default": true, "visible_if": "{{ section.settings.show_body }}"},
-    {"type": "range", "id": "body_width", "label": "Body content width", "min": 400, "max": 900, "step": 20, "unit": "px", "default": 640},
-    {"type": "paragraph", "content": "Each post uses its own Campaign images metafield: custom.campaign_images. Create it under Settings > Custom data > Blog posts as a list of Files restricted to images. Enable storefront access, then add and order images on each blog post (up to 50)."},
-    {"type": "checkbox", "id": "full_bleed", "label": "Edge-to-edge gallery", "default": true},
-    {"type": "range", "id": "grid_gap", "label": "Gallery gap", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 24},
-    {"type": "checkbox", "id": "show_cover_fallback", "label": "Show featured image when gallery is empty", "default": true},
-    {"type": "checkbox", "id": "show_navigation", "label": "Show previous and next posts", "default": true}
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:global.colors.scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "heading_style",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Large"
+        },
+        {
+          "value": "h2",
+          "label": "Medium"
+        },
+        {
+          "value": "h3",
+          "label": "Small"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt below heading",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_body",
+      "label": "Show article body before images",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "center_body",
+      "label": "Centre article body",
+      "default": true,
+      "visible_if": "{{ section.settings.show_body }}"
+    },
+    {
+      "type": "range",
+      "id": "body_width",
+      "label": "Body content width",
+      "min": 400,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "paragraph",
+      "content": "Each post uses custom.gallery, a list of Files allowing images and videos. Enable storefront access, then add and order media on each blog post (up to 50). Videos use the same desktop playback and mobile controls as the product gallery."
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Edge-to-edge gallery",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Gallery gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "loop_videos",
+      "label": "t:sections.main_product.enable_video_looping",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cover_fallback",
+      "label": "Show featured image when gallery is empty",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "Show previous and next posts",
+      "default": true
+    }
   ]
 }
 {% endschema %}
