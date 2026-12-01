@@ -118,6 +118,8 @@
         "newsletter"
       ],
       "settings": {
+        "desktop_padding_top": 24,
+        "mobile_padding_top": 16,
         "color_scheme": "scheme-1",
         "separate_section_with_border": true,
         "show_social_media": true,
