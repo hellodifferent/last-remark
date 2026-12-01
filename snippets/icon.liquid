@@ -153,6 +153,11 @@
       <path d="M15.857 15.858 21 21.001" stroke="currentColor" stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}" stroke-miterlimit="10" stroke-linecap="round"/>
     </svg>
 
+  {%- when 'last-remark-handbag' -%}
+    <svg aria-hidden="true" fill="none" focusable="false" width="{{ width | default: 24 }}" class="{{ class | strip }}" viewBox="0 0 24 24">
+      <path d="M2 14h20l-1.2 6.2a2.4 2.4 0 0 1-2.35 1.8H5.55a2.4 2.4 0 0 1-2.35-1.8L2 14ZM8 14c0-7.4 1.4-11.5 4-11.5s4 4.1 4 11.5" stroke="currentColor" stroke-width="{{ stroke_width | default: settings.icon_stroke_width }}" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
   {%- when 'cart' -%}
     <svg aria-hidden="true" fill="none" focusable="false" width="{{ width | default: 24 }}" class="{{ class | strip }}" viewBox="0 0 24 24">
       {%- case settings.cart_icon -%}
