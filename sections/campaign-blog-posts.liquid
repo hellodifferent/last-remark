@@ -1,0 +1,164 @@
+{{- 'campaigns.css' | asset_url | stylesheet_tag -}}
+{%- liquid
+  assign campaign_blog = section.settings.blog | default: blog
+  assign heading = section.settings.title | default: campaign_blog.title
+  assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5
+-%}
+<section class="campaigns section-spacing section-spacing--tight color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }}" style="--campaign-gap: {{ section.settings.grid_gap }}px">
+  <div class="container">
+    <div class="v-stack gap-6 sm:gap-8">
+      {%- if heading != blank -%}
+        {%- if section.settings.page_heading -%}
+          <h1 class="{{ section.settings.heading_style }}">{{ heading | escape }}</h1>
+        {%- else -%}
+          <h2 class="{{ section.settings.heading_style }}">{{ heading | escape }}</h2>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if campaign_blog.articles_count > 0 -%}
+        {%- paginate campaign_blog.articles by section.settings.posts_per_page -%}
+          <div class="campaigns__posts">
+            {%- for campaign_article in campaign_blog.articles -%}
+              {%- liquid
+                assign image_loading = 'lazy'
+                if forloop.index <= 2
+                  assign image_loading = 'eager'
+                endif
+                assign image_alt = campaign_article.image.alt | default: campaign_article.title
+              -%}
+              <article class="campaigns__card">
+                <a href="{{ campaign_article.url }}" class="v-stack gap-3">
+                  <div class="campaigns__cover" style="--campaign-ratio: {{ section.settings.image_ratio }}">
+                    {%- if campaign_article.image != blank -%}
+                      {{- campaign_article.image | image_url: width: 1800 | image_tag: loading: image_loading, sizes: '(min-width: 700px) 50vw, 100vw', widths: '320,480,640,800,1000,1200,1600,1800', alt: image_alt -}}
+                    {%- else -%}
+                      {{- 'image' | placeholder_svg_tag: 'placeholder' -}}
+                    {%- endif -%}
+                  </div>
+                  <div class="v-stack gap-1">
+                    <h2 class="h6">{{ campaign_article.title | escape }}</h2>
+                    {%- if section.settings.show_excerpt and campaign_article.excerpt != blank -%}
+                      <p class="text-subdued">{{ campaign_article.excerpt | strip_html | escape }}</p>
+                    {%- endif -%}
+                  </div>
+                </a>
+              </article>
+            {%- endfor -%}
+          </div>
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endpaginate -%}
+      {%- else -%}
+        <p class="text-subdued">{{ 'blog.general.empty_blog' | t }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Campaign blog posts",
+  "tag": "div",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:global.colors.scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog",
+      "info": "On a blog template, leave blank to use the current blog."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "info": "Leave blank to use the blog title."
+    },
+    {
+      "type": "checkbox",
+      "id": "page_heading",
+      "label": "Use heading as page title (H1)",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "heading_style",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "Large"
+        },
+        {
+          "value": "h3",
+          "label": "Medium"
+        },
+        {
+          "value": "h4",
+          "label": "Small"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "range",
+      "id": "posts_per_page",
+      "label": "Posts per page",
+      "min": 2,
+      "max": 24,
+      "step": 2,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show post excerpts",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "3 / 4",
+          "label": "Portrait"
+        },
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "4 / 3",
+          "label": "Landscape"
+        }
+      ],
+      "default": "3 / 4"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Image column gap",
+      "min": 4,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Campaign blog posts"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+{{- 'campaigns.css' | asset_url | stylesheet_tag -}}
+{%- liquid
+  assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5
+  assign gallery = article.metafields.custom.campaign_images.value
+  assign gallery_images = gallery | where: 'media_type', 'image'
+-%}
+<article class="campaign-article section-spacing section-spacing--tight color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }}" style="--campaign-gap: {{ section.settings.grid_gap }}px; --campaign-body-width: {{ section.settings.body_width }}px">
+  <header class="campaign-article__header container v-stack gap-4 text-center">
+    <h1 class="{{ section.settings.heading_style }}">{{ article.title | escape }}</h1>
+    {%- if section.settings.show_excerpt and article.excerpt != blank -%}
+      <div class="campaign-article__intro prose text-subdued">{{ article.excerpt }}</div>
+    {%- endif -%}
+    {%- if section.settings.show_body and article.content != blank -%}
+      <div class="campaign-article__body prose {% if section.settings.center_body %}text-center{% else %}text-start{% endif %}">
+        {{- article.content -}}
+      </div>
+    {%- endif -%}
+  </header>
+  {%- if gallery_images.size > 0 -%}
+    <div class="campaign-article__gallery {% unless section.settings.full_bleed %}container{% endunless %}">
+      {%- for gallery_image in gallery_images -%}
+        {%- liquid
+          assign image_loading = 'lazy'
+          if forloop.index <= 2
+            assign image_loading = 'eager'
+          endif
+          assign image_alt = gallery_image.alt | default: article.title
+        -%}
+        <div class="campaign-article__image">
+          {{- gallery_image.preview_image | image_url: width: 2000 | image_tag: loading: image_loading, sizes: '(min-width: 700px) 50vw, 100vw', widths: '320,480,640,800,1000,1200,1600,2000', alt: image_alt -}}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- elsif section.settings.show_cover_fallback and article.image != blank -%}
+    <div class="campaign-article__cover {% unless section.settings.full_bleed %}container{% endunless %}">
+      {%- assign image_alt = article.image.alt | default: article.title -%}
+      {{- article.image | image_url: width: 2400 | image_tag: loading: 'eager', sizes: '100vw', widths: '480,800,1200,1600,2000,2400', alt: image_alt -}}
+    </div>
+  {%- endif -%}
+  {%- if section.settings.show_navigation -%}
+    <nav class="campaign-article__navigation container" aria-label="{{ 'general.accessibility.pagination' | t | escape }}">
+      <div>
+        {%- if blog.previous_article -%}
+          <a href="{{ blog.previous_article.url }}" rel="prev" class="v-stack gap-1 link-faded">
+            <span class="smallcaps">{{ 'blog_post.prev' | t }}</span>
+            <span>{{ blog.previous_article.title | escape }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+      <div class="text-end">
+        {%- if blog.next_article -%}
+          <a href="{{ blog.next_article.url }}" rel="next" class="v-stack gap-1 link-faded">
+            <span class="smallcaps">{{ 'blog_post.next' | t }}</span>
+            <span>{{ blog.next_article.title | escape }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </nav>
+  {%- endif -%}
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Campaign article",
+  "tag": "section",
+  "enabled_on": {"templates": ["article"]},
+  "settings": [
+    {"type": "color_scheme", "id": "color_scheme", "label": "t:global.colors.scheme", "default": "scheme-1"},
+    {"type": "select", "id": "heading_style", "label": "Heading size", "options": [{"value":"h1","label":"Large"},{"value":"h2","label":"Medium"},{"value":"h3","label":"Small"}], "default": "h2"},
+    {"type": "checkbox", "id": "show_excerpt", "label": "Show excerpt below heading", "default": true},
+    {"type": "checkbox", "id": "show_body", "label": "Show article body before images", "default": true},
+    {"type": "checkbox", "id": "center_body", "label": "Centre article body", "default": true, "visible_if": "{{ section.settings.show_body }}"},
+    {"type": "range", "id": "body_width", "label": "Body content width", "min": 400, "max": 900, "step": 20, "unit": "px", "default": 640},
+    {"type": "paragraph", "content": "Each post uses its own Campaign images metafield: custom.campaign_images. Create it under Settings > Custom data > Blog posts as a list of Files restricted to images. Enable storefront access, then add and order images on each blog post (up to 50)."},
+    {"type": "checkbox", "id": "full_bleed", "label": "Edge-to-edge gallery", "default": true},
+    {"type": "range", "id": "grid_gap", "label": "Gallery gap", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 24},
+    {"type": "checkbox", "id": "show_cover_fallback", "label": "Show featured image when gallery is empty", "default": true},
+    {"type": "checkbox", "id": "show_navigation", "label": "Show previous and next posts", "default": true}
+  ]
+}
+{% endschema %}

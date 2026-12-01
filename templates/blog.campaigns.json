@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "campaign-blog-posts",
+      "settings": {
+        "page_heading": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
