@@ -845,7 +845,8 @@
         },
         "newsletter": {
           "name": "Newsletter",
-          "newsletter_info": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](/admin/customers?query=&accepts_marketing=1)."
+          "newsletter_info": "Customers who subscribe will have their email address added to the \"accepts marketing\" [customer list](/admin/customers?query=&accepts_marketing=1).",
+          "email_placeholder": "Email placeholder"
         }
       }
     },

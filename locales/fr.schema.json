@@ -845,7 +845,8 @@
         },
         "newsletter": {
           "name": "Newsletter",
-          "newsletter_info": "Les clients qui enregistrent leur adresse email sont ajoutés à la [liste de clients](/admin/customers?query=&accepts_marketing=1) \"accepts marketing\"."
+          "newsletter_info": "Les clients qui enregistrent leur adresse email sont ajoutés à la [liste de clients](/admin/customers?query=&accepts_marketing=1) \"accepts marketing\".",
+          "email_placeholder": "Texte indicatif de l’adresse e-mail"
         }
       }
     },
