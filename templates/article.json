@@ -14,7 +14,7 @@
       "settings": {
         "color_scheme": "",
         "heading_style": "h2",
-        "show_excerpt": true,
+        "show_excerpt": false,
         "show_body": true,
         "center_body": true,
         "body_width": 580,
