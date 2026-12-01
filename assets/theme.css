@@ -8433,3 +8433,53 @@ ul {
   display: -webkit-box;
   overflow: hidden;
 }
+
+.mega-menu--blocks .mega-menu__blocks {
+  display: grid;
+  grid-template-columns: repeat(var(--mega-menu-column-count), minmax(0, 1fr));
+  gap: 2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.mega-menu__blocks > * {
+  min-width: 0;
+  max-width: none;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+
+.mega-menu__blocks .mega-menu__linklist {
+  display: grid;
+  gap: .75rem;
+}
+
+.mega-menu__blocks .mega-menu__linklist > * {
+  max-width: none;
+}
+
+.mega-menu__blocks .mega-menu__image {
+  aspect-ratio: 1;
+  width: 100%;
+}
+
+.mega-menu__blocks .mega-menu__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mega-menu__block-nested {
+  padding-inline-start: 1rem;
+}
+
+.mega-menu__blocks--sidebar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+  margin-block-start: 1.25rem;
+}
+
+.mega-menu__blocks--sidebar .mega-menu__block-links {
+  grid-column: 1 / -1;
+}

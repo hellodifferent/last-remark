@@ -50,6 +50,13 @@
             for block in section.blocks
               assign menu_item_downcase = block.settings.menu_item | strip | downcase
               if menu_item_downcase == link_title_downcase
+                if block.type == 'mega_menu_image' and block.settings.image == blank
+                  continue
+                elsif block.type == 'mega_menu_links'
+                  unless block.settings.menu.links.size > 0 or block.settings.heading != blank
+                    continue
+                  endunless
+                endif
                 assign mega_menu_block = block
                 break
               endif
@@ -135,6 +142,13 @@
             for block in section.blocks
               assign menu_item_downcase = block.settings.menu_item | strip | downcase
               if menu_item_downcase == link_title_downcase
+                if block.type == 'mega_menu_image' and block.settings.image == blank
+                  continue
+                elsif block.type == 'mega_menu_links'
+                  unless block.settings.menu.links.size > 0 or block.settings.heading != blank
+                    continue
+                  endunless
+                endif
                 assign mega_menu_block = block
                 break
               endif
@@ -151,6 +165,13 @@
                 {{- link.title -}}
               </button>
 
+              {%- capture flexible_content -%}
+                {%- render 'mega-menu-blocks', link: link, section: section, context: 'sidebar' -%}
+              {%- endcapture -%}
+
+              {%- if flexible_content != blank -%}
+                {{- flexible_content -}}
+              {%- else -%}
               <ul class="header-sidebar__linklist {% if show_dividers %}divide-y{% endif %} unstyled-list" role="list">
                 {%- for sub_link in link.links -%}
                   <li>
@@ -191,6 +212,7 @@
                 <div class="header-sidebar__promo scroll-area bleed md:unbleed">
                   {{- mega_menu_content -}}
                 </div>
+              {%- endif -%}
               {%- endif -%}
             </div>
           {%- endif -%}

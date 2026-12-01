@@ -1,0 +1,92 @@
+{%- doc -%}
+  Render independently assigned link-list and image blocks in header block order.
+  @param {object} link - the top-level navigation item
+  @param {object} section - the header section
+  @param {string} context - menu or sidebar
+{%- enddoc -%}
+
+{%- liquid
+  assign menu_title = link.title | strip | downcase
+  assign column_count = 0
+  for menu_block in section.blocks
+    assign assigned_title = menu_block.settings.menu_item | strip | downcase
+    if assigned_title == menu_title and assigned_title != blank
+      if menu_block.type == 'mega_menu_links'
+        if menu_block.settings.menu.links.size > 0 or menu_block.settings.heading != blank
+          assign column_count = column_count | plus: 1
+        endif
+      elsif menu_block.type == 'mega_menu_image' and menu_block.settings.image != blank
+        assign column_count = column_count | plus: 1
+      endif
+    endif
+  endfor
+  assign visible_columns = column_count | at_least: 1 | at_most: 5
+  assign image_fraction = 100 | divided_by: visible_columns
+-%}
+{%- capture image_sizes -%}(min-width: 1000px) {{ image_fraction }}vw, 50vw{%- endcapture -%}
+{%- capture columns -%}
+  {%- for menu_block in section.blocks -%}
+    {%- assign assigned_title = menu_block.settings.menu_item | strip | downcase -%}
+    {%- if assigned_title == menu_title and assigned_title != blank -%}
+      {%- if menu_block.type == 'mega_menu_links' -%}
+        {%- if menu_block.settings.menu.links.size > 0 or menu_block.settings.heading != blank -%}
+          <div class="mega-menu__block-links v-stack gap-5" {{ menu_block.shopify_attributes }}>
+            {%- if menu_block.settings.heading != blank -%}
+              <p class="smallcaps text-xs text-subdued">{{ menu_block.settings.heading | escape }}</p>
+            {%- endif -%}
+            {%- if menu_block.settings.menu.links.size > 0 -%}
+              <ul class="mega-menu__linklist v-stack gap-2.5 unstyled-list">
+                {%- for menu_link in menu_block.settings.menu.links -%}
+                  <li class="v-stack gap-2.5">
+                    <a href="{{ menu_link.url }}" class="link-faded-reverse"{% if menu_link.current %} aria-current="page"{% endif %}>{{ menu_link.title | escape }}</a>
+                    {%- if menu_link.links.size > 0 -%}
+                      <ul class="v-stack gap-2.5 unstyled-list mega-menu__block-nested">
+                        {%- for child_link in menu_link.links -%}
+                          <li class="v-stack gap-2.5">
+                            <a href="{{ child_link.url }}" class="link-faded"{% if child_link.current %} aria-current="page"{% endif %}>{{ child_link.title | escape }}</a>
+                            {%- if child_link.links.size > 0 -%}
+                              <ul class="v-stack gap-2.5 unstyled-list mega-menu__block-nested">
+                                {%- for grandchild_link in child_link.links -%}
+                                  <li><a href="{{ grandchild_link.url }}" class="link-faded"{% if grandchild_link.current %} aria-current="page"{% endif %}>{{ grandchild_link.title | escape }}</a></li>
+                                {%- endfor -%}
+                              </ul>
+                            {%- endif -%}
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- elsif menu_block.type == 'mega_menu_image' and menu_block.settings.image != blank -%}
+        {%- assign image_alt = menu_block.settings.image.alt | default: menu_block.settings.heading | default: link.title -%}
+        {%- capture image_content -%}
+          <div class="mega-menu__image overflow-hidden">
+            {{- menu_block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: image_sizes, widths: '200,315,450,630,945,1260,1600', alt: image_alt, class: 'zoom-image group-hover:zoom' -}}
+          </div>
+          {%- if menu_block.settings.heading != blank -%}
+            <p>{{ menu_block.settings.heading | escape }}</p>
+          {%- endif -%}
+        {%- endcapture -%}
+        {%- if menu_block.settings.link != blank -%}
+          <a href="{{ menu_block.settings.link }}" class="mega-menu__tile mega-menu__block-image v-stack gap-3 group" {{ menu_block.shopify_attributes }}>
+            {{- image_content -}}
+          </a>
+        {%- else -%}
+          <div class="mega-menu__tile mega-menu__block-image v-stack gap-3 group" {{ menu_block.shopify_attributes }}>
+            {{- image_content -}}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if columns != blank -%}
+  <div class="mega-menu__blocks {% if context == 'menu' %}mega-menu__promo{% else %}mega-menu__blocks--sidebar{% endif %}" style="--mega-menu-column-count: {{ column_count | at_most: 5 }}">
+    {{- columns -}}
+  </div>
+{%- endif -%}

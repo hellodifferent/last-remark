@@ -903,6 +903,13 @@
           "navigation_heading_info": "Titre facultatif au-dessus des liens de la colonne de navigation.",
           "image_3": "Image 3",
           "image_4": "Image 4"
+        },
+        "mega_menu_blocks": {
+          "assignment_info": "Saisissez le nom de l’élément de navigation principal (par exemple, Boutique). La casse et les espaces autour du nom sont ignorés. Les blocs associés au même élément suivent leur ordre dans l’en-tête et remplacent les liens automatiques et l’ancien méga menu.",
+          "links_name": "Liens du méga menu",
+          "image_name": "Image du méga menu",
+          "menu": "Liste de liens",
+          "heading": "Titre (facultatif)"
         }
       }
     },

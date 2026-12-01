@@ -2,9 +2,19 @@
   Render the mega-menu. The mega-menu is a kind of menu optimized for showing a large number of items into several columns.
 
   @param {object} link - the link from which we need to render the mega-menu. The link must always be a second level link, but it can also be empty (no links), which is the case if the merchant only wants to show images
+  @param {object} section - the header section containing menu blocks
   @param {object} block - the block containing all the information about the menu to render
 {%- enddoc -%}
 
+{%- capture flexible_content -%}
+  {%- render 'mega-menu-blocks', link: link, section: section, context: 'menu' -%}
+{%- endcapture -%}
+
+{%- if flexible_content != blank -%}
+  <div class="mega-menu mega-menu--blocks">
+    {{- flexible_content -}}
+  </div>
+{%- else -%}
 {%- liquid
   assign tile_count = 0
   for i in (1..4)
@@ -53,3 +63,5 @@
     </div>
   {%- endif -%}
 </div>
+
+{%- endif -%}

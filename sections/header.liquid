@@ -142,6 +142,13 @@
                   assign menu_item_downcase = block.settings.menu_item | strip | downcase
 
                   if menu_item_downcase == link_title_downcase
+                    if block.type == 'mega_menu_image' and block.settings.image == blank
+                      continue
+                    elsif block.type == 'mega_menu_links'
+                      unless block.settings.menu.links.size > 0 or block.settings.heading != blank
+                        continue
+                      endunless
+                    endif
                     assign mega_menu_block = block
                     break
                   endif
@@ -168,7 +175,7 @@
                       </summary>
 
                       {%- if mega_menu_block != '' -%}
-                        {%- render 'mega-menu', link: link, block: mega_menu_block -%}
+                        {%- render 'mega-menu', link: link, block: mega_menu_block, section: section -%}
                       {%- else -%}
                         <ul class="header__dropdown-menu {% if link.levels <= 1 %}header__dropdown-menu--restrictable{% endif %} unstyled-list" role="list">
                           {%- for sub_link in link.links -%}
@@ -753,6 +760,55 @@
         {
           "type": "url",
           "id": "image_4_link",
+          "label": "t:global.text.link"
+        }
+      ]
+    },
+    {
+      "type": "mega_menu_links",
+      "name": "t:sections.header.blocks.mega_menu_blocks.links_name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "t:sections.header.blocks.mega_menu.menu_item",
+          "info": "t:sections.header.blocks.mega_menu_blocks.assignment_info"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:sections.header.blocks.mega_menu_blocks.menu"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.header.blocks.mega_menu_blocks.heading"
+        }
+      ]
+    },
+    {
+      "type": "mega_menu_image",
+      "name": "t:sections.header.blocks.mega_menu_blocks.image_name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "t:sections.header.blocks.mega_menu.menu_item",
+          "info": "t:sections.header.blocks.mega_menu_blocks.assignment_info"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:global.image.image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:global.text.heading"
+        },
+        {
+          "type": "url",
+          "id": "link",
           "label": "t:global.text.link"
         }
       ]

@@ -903,6 +903,13 @@
           "navigation_heading_info": "Optional heading above the links in the navigation column layout.",
           "image_3": "Image 3",
           "image_4": "Image 4"
+        },
+        "mega_menu_blocks": {
+          "assignment_info": "Enter the top-level navigation item name (for example, Shop). Matching ignores capitals and surrounding spaces. Blocks assigned to the same item appear in their header block order and replace its automatic links and legacy mega menu.",
+          "links_name": "Mega menu links",
+          "image_name": "Mega menu image",
+          "menu": "Link list",
+          "heading": "Heading (optional)"
         }
       }
     },
