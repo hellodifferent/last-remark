@@ -1,21 +1,10 @@
 {%- liquid
-  assign group_parts = block.settings.group_metafield | default: 'custom.product_sibling_group' | split: '.'
-  assign colour_parts = block.settings.colour_metafield | default: 'custom.swatch_colour' | split: '.'
-  assign image_parts = block.settings.image_metafield | default: 'custom.swatch_image' | split: '.'
+  assign group_parts = block.settings.group_metafield | split: '.'
+  assign colour_parts = block.settings.colour_metafield | split: '.'
+  assign image_parts = block.settings.image_metafield | split: '.'
   assign name_parts = block.settings.name_metafield | split: '.'
-  assign group_namespace = group_parts | first
-  assign group_key = group_parts | last
-  assign group_metafield = product.metafields[group_namespace][group_key]
-  assign group = group_metafield.value
-  assign products_key = block.settings.products_key | default: 'products'
-  assign siblings = group[products_key].value
-  if siblings == blank and group_metafield.type == 'list.product_reference'
-    assign siblings = group
-  endif
-  if siblings == blank and group_metafield.type == 'list.metaobject_reference'
-    assign group = group | first
-    assign siblings = group[products_key].value
-  endif
+  assign group = product.metafields[group_parts.first][group_parts.last].value
+  assign siblings = group.products.value
   assign contains_current = false
   assign sibling_count = 0
 
@@ -38,10 +27,10 @@
   <div class="variant-picker v-stack gap-4">
     <div class="variant-picker__option v-stack gap-2">
       {%- if block.settings.label != blank -%}
-        <div class="h-stack gap-1">
+        {% comment %} <div class="h-stack gap-1">
           <p class="text-subdued">{{ block.settings.label | escape }}:</p>
           <span>{{ current_name | escape }}</span>
-        </div>
+        </div> {% endcomment %}
       {%- endif -%}
       <div class="variant-picker__option-values h-stack gap-2.5 wrap" role="group" aria-label="{{ block.settings.label | default: 'Colour' | escape }}">
         {%- for sibling in siblings -%}
@@ -83,19 +72,5 @@
     </div>
   </div>
 {%- elsif request.design_mode -%}
-  <div class="text-subdued">
-    {%- if product == blank -%}
-      Select a product to preview sibling swatches.
-    {%- elsif group_metafield == blank -%}
-      Sibling group metafield {{ group_namespace | escape }}.{{ group_key | escape }} is empty or missing on this product.
-    {%- elsif group == blank -%}
-      The sibling group reference is not accessible. Check that the metaobject entry is active and available to the storefront.
-    {%- elsif siblings == blank -%}
-      No accessible products found in sibling group field "{{ products_key | escape }}". Check the field key and referenced product availability.
-    {%- elsif contains_current == false -%}
-      The sibling list does not contain the current product ({{ product.title | escape }}).
-    {%- else -%}
-      Only {{ sibling_count }} accessible product(s) found. Add another active product available to the Online Store channel.
-    {%- endif -%}
-  </div>
+  <p class="text-subdued">Assign a sibling group containing this product and at least one other published product to display swatches.</p>
 {%- endif -%}
