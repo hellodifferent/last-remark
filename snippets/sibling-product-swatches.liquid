@@ -49,7 +49,7 @@
             assign swatch_source = block.settings.swatch_source | default: 'auto'
             assign swatch_style = ''
             if swatch_image != blank and swatch_source != 'colour'
-              assign image_url = swatch_image | image_url: width: 96
+              assign image_url = swatch_image | image_url: width: 240
               assign swatch_style = '--swatch-background: url(' | append: image_url | append: ')'
             elsif swatch_colour != blank and swatch_source != 'image'
               assign swatch_style = '--swatch-background: linear-gradient(to right, ' | append: swatch_colour | append: ', ' | append: swatch_colour | append: ')'
@@ -58,7 +58,7 @@
           {%- if swatch_style != blank -%}
             <a href="{{ sibling.url | escape }}"
               class="color-swatch border {% if block.settings.style == 'swatch_underline' %}color-swatch--underline{% endif %} {% if settings.round_color_swatches %}rounded-full{% endif %} {% if sibling.id == product.id %}is-selected{% endif %}"
-              style="{{ swatch_style | escape }}"
+              style="{{ swatch_style | escape }}; --swatch-size: {{ block.settings.swatch_size | default: 34 }}px;"
               data-tooltip="{{ sibling_name | escape }}"
               {% if sibling.id == product.id %}aria-current="page"{% endif %}>
               <span class="sr-only">{{ sibling_name | escape }}</span>
