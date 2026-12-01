@@ -26,6 +26,61 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "mega_menu_links_tdRQFA": {
+          "type": "mega_menu_links",
+          "settings": {
+            "menu_item": "Edits",
+            "menu": "edits",
+            "heading": "Edits"
+          }
+        },
+        "mega_menu_image_JR6iT9": {
+          "type": "mega_menu_image",
+          "settings": {
+            "menu_item": "Edits",
+            "image": "shopify://shop_images/F3DE08D1-4E4F-4DE3-BB38-29D819DB4C28.jpg",
+            "heading": "Spring in New York",
+            "link": ""
+          }
+        },
+        "mega_menu_image_QNWfea": {
+          "type": "mega_menu_image",
+          "settings": {
+            "menu_item": "Edits",
+            "image": "shopify://shop_images/000121460037.png",
+            "heading": "Summer 2027",
+            "link": ""
+          }
+        },
+        "mega_menu_LNRWYA": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Edits",
+            "menu_layout": "columns",
+            "navigation_heading": "",
+            "images_position": "right",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": "",
+            "image_3_heading": "",
+            "image_3_text": "",
+            "image_3_link": "",
+            "image_4_heading": "",
+            "image_4_text": "",
+            "image_4_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_links_tdRQFA",
+        "mega_menu_image_JR6iT9",
+        "mega_menu_image_QNWfea",
+        "mega_menu_LNRWYA"
+      ],
       "settings": {
         "color_scheme": "scheme-1",
         "enable_sticky": true,
