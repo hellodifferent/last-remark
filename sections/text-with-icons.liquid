@@ -32,7 +32,9 @@
                   endif
                 -%}
 
-                {%- if block.settings.custom_icon != blank -%}
+                {%- if block.settings.icon == 'none' -%}
+                  {%- comment -%}No icon, including custom image.{%- endcomment -%}
+                {%- elsif block.settings.custom_icon != blank -%}
                   {%- capture sizes -%}{{ block.settings.icon_width }}px{%- endcapture -%}
                   {%- capture widths -%}{{ block.settings.icon_width }}, {{ block.settings.icon_width | times: 2 | at_most: block.settings.custom_icon.width }}{%- endcapture -%}
                   {%- capture style -%}--image-mobile-max-width: {{ block.settings.mobile_icon_width }}px; --image-max-width: {{ block.settings.icon_width }}px{%- endcapture -%}
@@ -217,7 +219,12 @@
           "type": "select",
           "id": "icon",
           "label": "t:global.icons.icon",
+          "default": "picto-award-gift",
           "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
             {
               "value": "picto-award-gift",
               "label": "t:global.icons.award_gift",
