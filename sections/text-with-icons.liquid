@@ -1,6 +1,22 @@
 {%- if section.blocks.size > 0 -%}
   {%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5 -%}
 
+  {%- if section.settings.use_custom_vertical_padding -%}
+    <style>
+      #shopify-section-{{ section.id }} > .section-spacing {
+        padding-block-start: calc({{ section.settings.mobile_padding_top }}px + var(--section-vertical-spacing-block-start-compensation, 0px));
+        padding-block-end: {{ section.settings.mobile_padding_bottom }}px;
+      }
+
+      @media screen and (min-width: 700px) {
+        #shopify-section-{{ section.id }} > .section-spacing {
+          padding-block-start: calc({{ section.settings.desktop_padding_top }}px + var(--section-vertical-spacing-block-start-compensation, 0px));
+          padding-block-end: {{ section.settings.desktop_padding_bottom }}px;
+        }
+      }
+    </style>
+  {%- endif -%}
+
   <div class="section-spacing section-spacing--tight color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }} {% if section.settings.separate_section_with_border %}bordered-section{% endif %}">
     <div class="container">
       <div class="v-stack gap-8">
@@ -89,6 +105,60 @@
     "groups": ["header", "custom.overlay"]
   },
   "settings": [
+    {
+      "type": "header",
+      "content": "Vertical padding"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_vertical_padding",
+      "label": "Use custom vertical padding",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "visible_if": "{{ section.settings.use_custom_vertical_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "visible_if": "{{ section.settings.use_custom_vertical_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.use_custom_vertical_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.use_custom_vertical_padding }}"
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",
