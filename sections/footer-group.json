@@ -80,6 +80,9 @@
         "text": {
           "type": "text",
           "settings": {
+            "image": "shopify://shop_images/Clay.png",
+            "image_width": 150,
+            "link": "",
             "title": "",
             "content": "<p>Use this text area to tell your customers about your brand and vision. You can change it in the theme editor.</p>",
             "enable_follow_on_shop": false
@@ -108,7 +111,8 @@
           "settings": {
             "title": "Newsletter",
             "content": "<p>Sign up to our newsletter to receive exclusive offers.</p>",
-            "button_background": "",
+            "email_placeholder": "Your email",
+            "button_text": "Confirm",
             "button_text_color": ""
           }
         }
@@ -120,11 +124,11 @@
         "newsletter"
       ],
       "settings": {
-        "color_scheme": "",
+        "color_scheme": "scheme-1",
         "separate_section_with_border": false,
         "show_social_media": true,
         "show_payment_icons": true,
-        "show_powered_by_shopify": true,
+        "show_powered_by_shopify": false,
         "show_country_selector": true,
         "show_country_name": true,
         "show_country_flag": true,

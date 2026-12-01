@@ -11,10 +11,38 @@
   "sections": {
     "main": {
       "type": "main-page",
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_title": true,
+        "page_width": "xs"
+      }
+    },
+    "blog_posts_3GdUgb": {
+      "type": "blog-posts",
+      "disabled": true,
+      "name": "t:sections.blog_posts.presets.blog_posts.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "blog": "news",
+        "posts_count": 8,
+        "stack_on_mobile": false,
+        "show_category": false,
+        "show_date": false,
+        "show_excerpt": false,
+        "show_read_more": false,
+        "subheading": "",
+        "title": "Blog posts",
+        "heading_style": "h2",
+        "content": "",
+        "button_link": "",
+        "button_text": "View all"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "blog_posts_3GdUgb"
   ]
 }

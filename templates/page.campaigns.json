@@ -1,9 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "campaign-blog-posts",
       "settings": {
-        "page_heading": true
+        "color_scheme": "",
+        "blog": "campaigns",
+        "title": "",
+        "page_heading": true,
+        "heading_style": "h3",
+        "posts_per_page": 8,
+        "show_excerpt": true,
+        "image_ratio": "3 / 4",
+        "grid_gap": 24
       }
     }
   },
