@@ -26,11 +26,11 @@
 {%- if contains_current and sibling_count > 1 -%}
   <div class="variant-picker v-stack gap-4">
     <div class="variant-picker__option v-stack gap-2">
-      {%- if block.settings.label != blank -%}
-        {% comment %} <div class="h-stack gap-1">
+      {%- if block.settings.show_label and block.settings.label != blank -%}
+        <div class="h-stack gap-1">
           <p class="text-subdued">{{ block.settings.label | escape }}:</p>
           <span>{{ current_name | escape }}</span>
-        </div> {% endcomment %}
+        </div>
       {%- endif -%}
       <div class="variant-picker__option-values h-stack gap-2.5 wrap" role="group" aria-label="{{ block.settings.label | default: 'Colour' | escape }}">
         {%- for sibling in siblings -%}
@@ -46,11 +46,12 @@
             if name_parts.size == 2
               assign sibling_name = sibling.metafields[name_parts.first][name_parts.last].value | default: sibling.title
             endif
+            assign swatch_source = block.settings.swatch_source | default: 'auto'
             assign swatch_style = ''
-            if swatch_image != blank
+            if swatch_image != blank and swatch_source != 'colour'
               assign image_url = swatch_image | image_url: width: 96
               assign swatch_style = '--swatch-background: url(' | append: image_url | append: ')'
-            elsif swatch_colour != blank
+            elsif swatch_colour != blank and swatch_source != 'image'
               assign swatch_style = '--swatch-background: linear-gradient(to right, ' | append: swatch_colour | append: ', ' | append: swatch_colour | append: ')'
             endif
           -%}
