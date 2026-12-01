@@ -5,29 +5,46 @@
   @param {object} block - the block containing all the information about the menu to render
 {%- enddoc -%}
 
-<div class="mega-menu {% if block.settings.images_position == 'left' %}mega-menu--reverse{% endif %}" {{ block.shopify_attributes }}>
-  {%- if link.levels > 0 -%}
-    <ul class="mega-menu__linklist unstyled-list">
-      {%- for sub_link in link.links -%}
-        <li class="v-stack justify-items-start gap-5">
-          <a href="{{ sub_link.url }}" class="h6">{{ sub_link.title }}</a>
+{%- liquid
+  assign tile_count = 0
+  for i in (1..4)
+    assign image_setting = 'image_' | append: i
+    assign heading_setting = 'image_' | append: i | append: '_heading'
+    assign text_setting = 'image_' | append: i | append: '_text'
+    if block.settings[image_setting] != blank or block.settings[heading_setting] != blank or block.settings[text_setting] != blank
+      assign tile_count = tile_count | plus: 1
+    endif
+  endfor
+-%}
 
-          {%- if sub_link.links.size > 0 -%}
-            <ul class="v-stack gap-2.5 unstyled-list">
-              {%- for sub_sub_link in sub_link.links -%}
-                <li>
-                  <a href="{{ sub_sub_link.url }}" class="link-faded">{{ sub_sub_link.title }}</a>
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
-        </li>
-      {%- endfor -%}
-    </ul>
+<div class="mega-menu {% if block.settings.menu_layout == 'editorial' %}mega-menu--editorial{% endif %} {% if block.settings.images_position == 'left' %}mega-menu--reverse{% endif %}" style="--mega-menu-tile-count: {{ tile_count | at_least: 1 }}" {{ block.shopify_attributes }}>
+  {%- if link.levels > 0 -%}
+    <div class="mega-menu__navigation v-stack gap-5">
+      {%- if block.settings.menu_layout == 'editorial' and block.settings.navigation_heading != blank -%}
+        <p class="smallcaps text-xs text-subdued">{{ block.settings.navigation_heading | escape }}</p>
+      {%- endif -%}
+      <ul class="mega-menu__linklist unstyled-list">
+        {%- for sub_link in link.links -%}
+          <li class="v-stack justify-items-start gap-5">
+            <a href="{{ sub_link.url }}" class="h6">{{ sub_link.title }}</a>
+
+            {%- if sub_link.links.size > 0 -%}
+              <ul class="v-stack gap-2.5 unstyled-list">
+                {%- for sub_sub_link in sub_link.links -%}
+                  <li>
+                    <a href="{{ sub_sub_link.url }}" class="link-faded">{{ sub_sub_link.title }}</a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
   {%- endif -%}
 
   {%- capture mega_menu_content -%}
-    {%- render 'mega-menu-images', context: 'menu', block: block -%}
+    {%- render 'mega-menu-images', context: 'menu', block: block, tile_count: tile_count -%}
   {%- endcapture -%}
 
   {%- if mega_menu_content != blank -%}

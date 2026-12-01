@@ -894,7 +894,15 @@
           "images_position": "Images position",
           "image_1": "Image 1",
           "image_2": "Image 2",
-          "image_size_recommendation": "650 x 400px .jpg recommended"
+          "image_size_recommendation": "650 x 400px .jpg recommended",
+          "menu_layout": "Menu layout",
+          "layout_columns": "Link columns (original)",
+          "layout_editorial": "Navigation column with image tiles",
+          "layout_info": "Navigation column keeps links together beside up to four images. Image position applies to both layouts.",
+          "navigation_heading": "Navigation heading",
+          "navigation_heading_info": "Optional heading above the links in the navigation column layout.",
+          "image_3": "Image 3",
+          "image_4": "Image 4"
         }
       }
     },

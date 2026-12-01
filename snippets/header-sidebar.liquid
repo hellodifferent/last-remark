@@ -28,7 +28,7 @@
       <div part="panel-list">
         <slot name="main-panel"></slot>
 
-        {%- if menu.levels > 0 -%}
+        {%- if menu.levels > 0 or section.blocks.size > 0 -%}
           <slot name="collapsible-panel"></slot>
         {%- endif -%}
       </div>
@@ -44,8 +44,19 @@
     <div class="header-sidebar__scroller">
       <ul class="header-sidebar__linklist {% if show_dividers %}divide-y{% endif %} unstyled-list" role="list">
         {%- for link in menu.links -%}
+          {%- liquid
+            assign link_title_downcase = link.title | strip | downcase
+            assign mega_menu_block = ''
+            for block in section.blocks
+              assign menu_item_downcase = block.settings.menu_item | strip | downcase
+              if menu_item_downcase == link_title_downcase
+                assign mega_menu_block = block
+                break
+              endif
+            endfor
+          -%}
           <li>
-            {%- if link.links.size > 0 -%}
+            {%- if link.links.size > 0 or mega_menu_block != '' -%}
               <button
                 type="button"
                 class="header-sidebar__linklist-button {% if section.settings.sidebar_text_font == 'heading' %}h6{% endif %}"
@@ -114,11 +125,22 @@
   </div>
 
   {%- comment -%}Panel 2 holds all the second levels{%- endcomment -%}
-  {%- if menu.levels > 0 -%}
+  {%- if menu.levels > 0 or section.blocks.size > 0 -%}
     <header-sidebar-collapsible-panel class="header-sidebar__collapsible-panel" slot="collapsible-panel">
       <div class="header-sidebar__scroller">
         {%- for link in menu.links -%}
-          {%- if link.links.size > 0 -%}
+          {%- liquid
+            assign link_title_downcase = link.title | strip | downcase
+            assign mega_menu_block = ''
+            for block in section.blocks
+              assign menu_item_downcase = block.settings.menu_item | strip | downcase
+              if menu_item_downcase == link_title_downcase
+                assign mega_menu_block = block
+                break
+              endif
+            endfor
+          -%}
+          {%- if link.links.size > 0 or mega_menu_block != '' -%}
             <div id="header-panel-{{ forloop.index }}" class="header-sidebar__sub-panel" hidden>
               <button
                 type="button"
@@ -160,20 +182,6 @@
                   </li>
                 {%- endfor -%}
               </ul>
-
-              {%- liquid
-                assign link_title_downcase = link.title | strip | downcase
-                assign mega_menu_block = ''
-
-                for block in section.blocks
-                  assign menu_item_downcase = block.settings.menu_item | strip | downcase
-
-                  if menu_item_downcase == link_title_downcase
-                    assign mega_menu_block = block
-                    break
-                  endif
-                endfor
-              -%}
 
               {%- capture mega_menu_content -%}
                 {%- render 'mega-menu-images', context: 'sidebar', block: mega_menu_block -%}
