@@ -80,8 +80,9 @@
         "text": {
           "type": "text",
           "settings": {
+            "max_width": 360,
             "image": "shopify://shop_images/Clay.png",
-            "image_width": 150,
+            "image_width": 160,
             "link": "",
             "title": "",
             "content": "<p>Use this text area to tell your customers about your brand and vision. You can change it in the theme editor.</p>",

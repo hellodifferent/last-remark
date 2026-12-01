@@ -11,7 +11,19 @@
   "sections": {
     "main": {
       "type": "main-campaign-article",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "heading_style": "h2",
+        "show_excerpt": true,
+        "show_body": true,
+        "center_body": true,
+        "body_width": 640,
+        "full_bleed": true,
+        "grid_gap": 24,
+        "loop_videos": true,
+        "show_cover_fallback": true,
+        "show_navigation": true
+      }
     }
   },
   "order": [
