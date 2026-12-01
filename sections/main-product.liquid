@@ -622,6 +622,33 @@
       "limit": 1,
       "settings": [
         {
+          "type": "checkbox",
+          "id": "show_label",
+          "label": "Show label",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "swatch_source",
+          "label": "Swatch content",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Automatic (image first)"
+            },
+            {
+              "value": "colour",
+              "label": "Swatch colour"
+            },
+            {
+              "value": "image",
+              "label": "Swatch image"
+            }
+          ],
+          "default": "auto",
+          "info": "If the chosen swatch is missing, the product name is displayed."
+        },
+        {
           "type": "text",
           "id": "label",
           "label": "Label",
