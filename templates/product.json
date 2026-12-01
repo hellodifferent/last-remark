@@ -65,7 +65,7 @@
             "colour_metafield": "custom.swatch_colour",
             "image_metafield": "custom.swatch_image",
             "name_metafield": "",
-            "swatch_size": 40,
+            "swatch_size": 36,
             "style": "swatch"
           }
         },
