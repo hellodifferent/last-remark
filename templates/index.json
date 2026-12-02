@@ -17,7 +17,7 @@
           "settings": {
             "image": "shopify://shop_images/F3DE08D1-4E4F-4DE3-BB38-29D819DB4C28.jpg",
             "split_image": "shopify://shop_images/000121460037.png",
-            "subheading": "",
+            "subheading": "&nbsp;",
             "title": "heading goes here",
             "heading_style": "h1",
             "mobile_text_position": "place-self-center text-center",
@@ -37,7 +37,7 @@
             "background_opacity": 50,
             "text_color": "#ffffff",
             "border_color": "",
-            "gradient_overlay": "linear-gradient(0deg, rgba(32,30,30, 0.2), rgba(0, 0, 0, 0) 100%)"
+            "gradient_overlay": "linear-gradient(0deg, rgba(32, 30, 30, 0.2), rgba(0, 0, 0, 0) 100%)"
           }
         }
       },
