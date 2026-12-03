@@ -8614,6 +8614,7 @@ ul {
     grid-row: auto;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto;
+    container-type: inline-size;
     gap: var(--product-list-calculated-column-gap);
     align-items: start;
     min-width: 0;
@@ -8640,21 +8641,42 @@ ul {
   .collection .product-list:not([collection-desktop-layout="compact"]) .collection-editorial-split__products {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(2, minmax(0, auto));
-    gap: var(--product-list-calculated-row-gap);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: min(var(--product-list-calculated-row-gap), 24px);
+    aspect-ratio: 1;
+    width: 100%;
+    min-height: 0;
+    height: auto;
     min-width: 0;
-    align-self: stretch;
-    align-content: space-between;
+    align-self: start;
+    align-content: stretch;
   }
   .collection .product-list:not([collection-desktop-layout="compact"]) .collection-editorial-split__products > .product-card {
-    grid-template-rows: auto auto;
+    grid-template-rows: minmax(0, 1fr) auto;
     grid-row: auto;
-    align-content: start;
+    height: 100%;
+    min-height: 0;
+    align-content: stretch;
     justify-items: center;
     min-width: 0;
   }
   .collection .product-list:not([collection-desktop-layout="compact"]) .collection-editorial-split__products .product-card__figure {
-    width: min(100%, 46%);
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+  }
+  .collection .collection-editorial-split__products .product-card__media {
+    height: 100%;
+    min-height: 0;
+    position: relative;
+  }
+  .collection .collection-editorial-split__products .product-card__media .product-card__image {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
   }
   .collection .product-list:not([collection-desktop-layout="compact"]) .collection-editorial-split__products .product-card__info {
     padding-block-start: .5rem;
