@@ -19,22 +19,30 @@
 
   # First, we retrieve, based on the merchant settings, the user preferences and the available space the most appropriate size
   assign products_mobile_grid_mode = cart.attributes.products_mobile_grid_mode
+  assign show_grid_mode_selector = section.settings.show_grid_mode_selector
+  if section.settings.use_custom_columns
+    assign show_grid_mode_selector = false
+  endif
 
   if request.design_mode
     # In the theme editor we do not use the choice selected manually, to reduce confusion when changing the theme editor values
     assign products_desktop_grid_mode = section.settings.products_size_desktop
-  elsif section.settings.show_grid_mode_selector
+  elsif show_grid_mode_selector
     assign products_desktop_grid_mode = cart.attributes.products_desktop_grid_mode | default: section.settings.products_size_desktop
   else
     assign products_desktop_grid_mode = section.settings.products_size_desktop
   endif
 
-  if products_mobile_grid_mode == blank or request.design_mode
+  if section.settings.use_custom_columns or products_mobile_grid_mode == blank or request.design_mode
     if section.settings.products_per_row_mobile == '1'
       assign products_mobile_grid_mode = 'large'
     else
       assign products_mobile_grid_mode = 'medium'
     endif
+  endif
+  if section.settings.use_custom_columns
+    assign products_desktop_grid_mode = 'medium'
+    assign products_mobile_grid_mode = 'medium'
   endif
 -%}
 
@@ -113,6 +121,21 @@
         }
       }
     {%- endif -%}
+  {%- if section.settings.use_custom_columns -%}
+    #shopify-section-{{ section.id }} .product-list {
+      --product-list-items-per-row: {{ section.settings.custom_mobile_columns }};
+    }
+    @media screen and (min-width: 700px) {
+      #shopify-section-{{ section.id }} .product-list {
+        --product-list-items-per-row: {{ section.settings.custom_tablet_columns }};
+      }
+    }
+    @media screen and (min-width: 1000px) {
+      #shopify-section-{{ section.id }} .product-list {
+        --product-list-items-per-row: {{ section.settings.custom_desktop_columns }};
+      }
+    }
+  {%- endif -%}
 </style>
 
 {%- comment -%}
@@ -135,7 +158,7 @@
           </div>
         </div>
       {%- else -%}
-        {%- if show_filters or section.settings.show_sort_by or section.settings.show_grid_mode_selector or section.settings.show_results_count -%}
+        {%- if show_filters or section.settings.show_sort_by or show_grid_mode_selector or section.settings.show_results_count -%}
           <height-observer variable="collection-toolbar" class="collection-toolbar full-bleed">
             <div class="collection-toolbar__button-list">
               {%- if show_filters -%}
@@ -194,7 +217,7 @@
               </p>
             {%- endif -%}
 
-            {%- if section.settings.show_grid_mode_selector -%}
+            {%- if show_grid_mode_selector -%}
               <collection-layout-switch device="mobile" class="collection-toolbar__layout-switch-list sm:hidden" aria-controls="product-list-{{ section.id }}">
                 <button
                   type="button"
@@ -362,8 +385,46 @@
       "default": 48
     },
     {
+      "type": "checkbox",
+      "id": "use_custom_columns",
+      "label": "Use custom column counts",
+      "info": "Locks the grid to your selected counts and hides the customer grid-size switcher.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "custom_desktop_columns",
+      "label": "Desktop columns",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "visible_if": "{{ section.settings.use_custom_columns }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_tablet_columns",
+      "label": "Tablet columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "visible_if": "{{ section.settings.use_custom_columns }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_mobile_columns",
+      "label": "Mobile columns",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "visible_if": "{{ section.settings.use_custom_columns }}"
+    },
+    {
       "type": "select",
       "id": "products_per_row_mobile",
+      "visible_if": "{{ section.settings.use_custom_columns == false }}",
       "label": "t:global.product_list.products_per_row_mobile",
       "options": [
         {
@@ -380,6 +441,7 @@
     {
       "type": "select",
       "id": "products_size_desktop",
+      "visible_if": "{{ section.settings.use_custom_columns == false }}",
       "label": "t:global.product_list.products_size_desktop",
       "info": "t:global.product_list.products_size_desktop_info",
       "options": [
@@ -401,6 +463,7 @@
     {
       "type": "checkbox",
       "id": "show_grid_mode_selector",
+      "visible_if": "{{ section.settings.use_custom_columns == false }}",
       "label": "t:global.product_list.show_grid_mode_selector",
       "info": "t:global.product_list.show_grid_mode_selector_info",
       "default": true
