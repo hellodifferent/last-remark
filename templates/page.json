@@ -76,11 +76,53 @@
         "text_position": "center",
         "remove_vertical_spacing": false
       }
+    },
+    "images-with-text-scroll": {
+      "type": "images-with-text-scroll",
+      "blocks": {
+        "image-with-text-1": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/3d9179258f48caaa504f7f1f5c954c22-xlarge.jpg",
+            "subheading": "#1",
+            "title": "The Design",
+            "content": "<p>Each piece is designed with your needs at heart. All products are imagined and developed in our studio, where ideas often stem from the thoughtful feedback we receive throughout the year.</p>",
+            "link_text": "Learn more",
+            "link_url": "",
+            "link_style": "link"
+          }
+        },
+        "image-with-text-2": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/F3DE08D1-4E4F-4DE3-BB38-29D819DB4C28.jpg",
+            "subheading": "#2",
+            "title": "Our commitments",
+            "content": "<p>From the very beginning, responsibility has been a core value — both towards you and the environment. From design to distribution, each step is approached with care to create pieces that are timeless, high quality, and fairly priced.</p>",
+            "link_text": "Learn more",
+            "link_url": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "image-with-text-1",
+        "image-with-text-2"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image_position": "start",
+        "text_alignment": "center",
+        "heading_tag": "h3",
+        "overlay_color": "#FFFFFF",
+        "overlay_opacity": 0
+      }
     }
   },
   "order": [
     "main",
     "image_with_text_overlay_Fcqqp6",
-    "rich_text_i83Hyp"
+    "rich_text_i83Hyp",
+    "images-with-text-scroll"
   ]
 }
