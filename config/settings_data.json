@@ -31,6 +31,7 @@
     "currency_code_enabled": true,
     "stagger_products_apparition": false,
     "stagger_blog_posts_apparition": false,
+    "product_image_aspect_ratio": "portrait",
     "show_product_rating": false,
     "cart_show_free_shipping_bar": false,
     "content_for_index": [],
