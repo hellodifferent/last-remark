@@ -1,0 +1,723 @@
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --lr-background: {{ section.settings.background_color }};
+    --lr-text: {{ section.settings.text_color }};
+    --lr-logo-width: {{ section.settings.logo_width }}px;
+    --lr-mobile-logo-width: {{ section.settings.mobile_logo_width }}px;
+    --lr-form-width: {{ section.settings.form_width }}px;
+    --lr-heading-size: {{ section.settings.heading_size }}px;
+    --lr-text-size: {{ section.settings.text_size }}px;
+  }
+
+  {% if section.settings.hide_theme_header_footer and request.page_type == 'password' %}
+    .shopify-section-group-header-group,
+    .shopify-section-group-footer-group {
+      display: none;
+    }
+  {% endif %}
+
+  .lr-waitlist {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding:
+      {{ section.settings.padding_top }}px
+      24px
+      {{ section.settings.padding_bottom }}px;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: var(--lr-text);
+    background: var(--lr-background);
+    text-align: center;
+  }
+
+  .lr-waitlist { position: relative; }
+  .lr-waitlist__access { position: absolute; top: 16px; right: 20px; color: var(--lr-text); }
+  .lr-waitlist__input:focus-visible { outline: 1px solid var(--lr-text); outline-offset: -3px; }
+
+  .lr-waitlist__inner {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .lr-waitlist__logo {
+    display: block;
+    width: min(var(--lr-logo-width), 78vw);
+    height: auto;
+    margin:
+      0 auto
+      {{ section.settings.logo_spacing }}px;
+  }
+
+  .lr-waitlist__fallback-logo {
+    margin:
+      0 0
+      {{ section.settings.logo_spacing }}px;
+    color: {{ section.settings.logo_text_color }};
+    font-family: var(--text-font-family);
+    font-size: clamp(42px, 6vw, 76px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .lr-waitlist__heading {
+    margin: 0 0 {{ section.settings.heading_spacing }}px;
+    color: var(--lr-text);
+    font-family: var(--heading-font-family);
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--lr-heading-size);
+    line-height: 1.15;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .lr-waitlist__text {
+    max-width: 520px;
+    margin:
+      0 auto
+      {{ section.settings.text_spacing }}px;
+    color: var(--lr-text);
+    font-family: var(--text-font-family);
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--lr-text-size);
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .lr-waitlist__text p {
+    margin: 0;
+  }
+
+  .lr-waitlist__form {
+    width: min({{ section.settings.form_width }}px, 100%);
+    margin: 0 auto;
+  }
+
+  .lr-waitlist__field {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: {{ section.settings.form_height }}px;
+    border: 1px solid var(--lr-text);
+    background: transparent;
+    box-sizing: border-box;
+    transition:
+      border-color 180ms ease,
+      opacity 180ms ease;
+  }
+
+  .lr-waitlist__field:focus-within {
+    border-color: var(--lr-text);
+  }
+
+  .lr-waitlist__input {
+    display: block;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    box-shadow: none;
+    color: var(--lr-text);
+    background: transparent;
+    appearance: none;
+    font-family: var(--text-font-family);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  .lr-waitlist__input::placeholder {
+    color: var(--lr-text);
+    opacity: 0.48;
+    font-family: inherit;
+    font-weight: 400;
+  }
+
+  .lr-waitlist__button {
+    display: flex;
+    flex: 0 0 {{ section.settings.form_height }}px;
+    align-items: center;
+    justify-content: center;
+    width: {{ section.settings.form_height }}px;
+    min-width: {{ section.settings.form_height }}px;
+    min-height: {{ section.settings.form_height }}px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--lr-text);
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .lr-waitlist__button:hover {
+    opacity: 0.6;
+  }
+
+  .lr-waitlist__button:hover svg {
+    transform: translateX(2px);
+  }
+
+  .lr-waitlist__button:focus-visible {
+    outline: 1px solid var(--lr-text);
+    outline-offset: -4px;
+  }
+
+  .lr-waitlist__button svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    transition: transform 180ms ease;
+  }
+
+  .lr-waitlist__message {
+    margin: 16px auto 0;
+    color: var(--lr-text);
+    font-family: var(--text-font-family);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .lr-waitlist__message ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lr-waitlist__launch {
+    margin:
+      {{ section.settings.launch_spacing }}px
+      0 0;
+    color: var(--lr-text);
+    font-family: var(--heading-font-family);
+    font-size: {{ section.settings.launch_size }}px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  @media screen and (max-width: 749px) {
+    .lr-waitlist {
+      padding:
+        {{ section.settings.mobile_padding_top }}px
+        22px
+        {{ section.settings.mobile_padding_bottom }}px;
+    }
+
+    .lr-waitlist__logo {
+      width: min(var(--lr-mobile-logo-width), 76vw);
+      margin-bottom: {{ section.settings.mobile_logo_spacing }}px;
+    }
+
+    .lr-waitlist__heading {
+      margin-bottom: 18px;
+      font-size: {{ section.settings.mobile_heading_size }}px;
+      line-height: 1.2;
+      letter-spacing: 0.045em;
+    }
+
+    .lr-waitlist__text {
+      max-width: 320px;
+      margin-bottom: 30px;
+      font-size: {{ section.settings.mobile_text_size }}px;
+      line-height: 1.45;
+    }
+
+    .lr-waitlist__field {
+      min-height: {{ section.settings.mobile_form_height }}px;
+    }
+
+    .lr-waitlist__input {
+      padding: 0 17px;
+      font-size: 14px;
+    }
+
+    .lr-waitlist__button {
+      flex-basis: {{ section.settings.mobile_form_height }}px;
+      width: {{ section.settings.mobile_form_height }}px;
+      min-width: {{ section.settings.mobile_form_height }}px;
+      min-height: {{ section.settings.mobile_form_height }}px;
+    }
+
+    .lr-waitlist__button svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .lr-waitlist__launch {
+      margin-top: 28px;
+      font-size: {{ section.settings.mobile_launch_size }}px;
+    }
+  }
+{% endstyle %}
+
+<section
+  class="lr-waitlist"
+  {% if section.settings.heading != blank %}aria-labelledby="LrWaitlistHeading-{{ section.id }}"{% else %}aria-label="Waitlist"{% endif %}
+>
+  {% if request.page_type == 'password' %}
+        <button class="lr-waitlist__access text-with-icon" type="button" aria-controls="storefront-password-drawer">
+          <span class="text-sm">{{- 'password.storefront_access.enter_password' | t -}}</span>
+          {%- render 'icon' with 'lock', width: 12 -%}
+        </button>
+
+        {%- capture storefront_password_form -%}
+          {%- form 'storefront_password', class: 'form' -%}
+            <p class="text-center">{{ 'password.storefront_access.instructions' | t }}</p>
+
+            {%- if form.errors -%}
+              {%- assign has_errors = true -%}
+              {%- render 'banner', status: 'error', content: form.errors.messages['form'], text_alignment: 'center' -%}
+            {%- endif -%}
+
+            {%- assign password_label = 'password.storefront_access.password' | t -%}
+            {%- assign submit_label = 'password.storefront_access.enter_store' | t -%}
+
+            {%- render 'input', type: 'password', name: 'password', label: password_label, required: true -%}
+            {%- render 'button', type: 'submit', content: submit_label, stretch: true -%}
+          {%- endform -%}
+        {%- endcapture -%}
+
+        <x-drawer
+          id="storefront-password-drawer"
+          {% if has_errors %}
+            open
+          {% endif %}
+          class="drawer drawer--center-body color-scheme color-scheme--dialog"
+        >
+          <p class="h4" slot="header">{{ 'password.storefront_access.store_access' | t }}</p>
+          {{- storefront_password_form -}}
+        </x-drawer>
+  {% endif %}
+  <div class="lr-waitlist__inner">
+
+    {% if section.settings.logo != blank %}
+      {{
+        section.settings.logo
+        | image_url: width: 1400
+        | image_tag:
+          class: 'lr-waitlist__logo',
+          widths: '240, 320, 480, 640, 900, 1200, 1400',
+          loading: 'eager',
+          alt: section.settings.logo_alt
+      }}
+    {% else %}
+      <div class="lr-waitlist__fallback-logo">
+        {{ shop.name }}
+      </div>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h1
+        id="LrWaitlistHeading-{{ section.id }}"
+        class="lr-waitlist__heading"
+      >
+        {{ section.settings.heading | escape }}
+      </h1>
+    {% endif %}
+
+    {% if section.settings.text != blank %}
+      <div class="lr-waitlist__text">
+        {{ section.settings.text }}
+      </div>
+    {% endif %}
+
+    {% assign form_id = 'LrWaitlistForm-' | append: section.id %}
+
+    {% form 'customer', id: form_id, class: 'lr-waitlist__form' %}
+      <input
+        type="hidden"
+        name="contact[tags]"
+        value="newsletter,waitlist"
+      >
+
+      <div class="lr-waitlist__field">
+        <input
+          id="LrWaitlistEmail-{{ section.id }}"
+          class="lr-waitlist__input"
+          type="email"
+          name="contact[email]"
+          aria-label="{{ section.settings.placeholder | default: 'Email address' | escape }}"
+          value="{{ form.email | escape }}"
+          placeholder="{{ section.settings.placeholder | escape }}"
+          autocomplete="email"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          required
+          aria-required="true"
+          {% if form.errors %}
+            autofocus
+            aria-invalid="true"
+            aria-describedby="LrWaitlistError-{{ section.id }}"
+          {% elsif form.posted_successfully? %}
+            aria-describedby="LrWaitlistSuccess-{{ section.id }}"
+          {% endif %}
+        >
+
+        <button
+          class="lr-waitlist__button"
+          type="submit"
+          aria-label="{{ section.settings.button_label | escape }}"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M5 12H19M14 7L19 12L14 17"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      {% if form.posted_successfully? %}
+        <p
+          id="LrWaitlistSuccess-{{ section.id }}"
+          class="lr-waitlist__message"
+          tabindex="-1"
+          aria-live="polite"
+        >
+          {{ section.settings.success_message }}
+        </p>
+      {% endif %}
+
+      {% if form.errors %}
+        <div
+          id="LrWaitlistError-{{ section.id }}"
+          class="lr-waitlist__message"
+          role="alert"
+        >
+          {{ form.errors | default_errors }}
+        </div>
+      {% endif %}
+    {% endform %}
+
+    {% if section.settings.launch_text != blank %}
+      <p class="lr-waitlist__launch">
+        {{ section.settings.launch_text | escape }}
+      </p>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Last Remark waitlist",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_theme_header_footer",
+      "label": "Hide theme header and footer",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "logo_alt",
+      "label": "Logo alternative text",
+      "default": "Last Remark"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 180,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Desktop logo width",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "mobile_logo_width",
+      "min": 150,
+      "max": 350,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile logo width",
+      "default": 220
+    },
+    {
+      "type": "range",
+      "id": "logo_spacing",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Space below desktop logo",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "mobile_logo_spacing",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Space below mobile logo",
+      "default": 44
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BE THE FIRST TO KNOW."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 10,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop heading size",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile heading size",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Space below heading",
+      "default": 22
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Supporting text",
+      "default": "<p>Join the waitlist for early access to our debut collection.</p>"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop supporting-text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_text_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile supporting-text size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "text_spacing",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Space below supporting text",
+      "default": 34
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Email placeholder",
+      "default": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Submit button accessibility label",
+      "default": "Join the waitlist"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "You’re on the list. Early access will arrive before launch."
+    },
+    {
+      "type": "range",
+      "id": "form_width",
+      "min": 250,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "label": "Desktop form width",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "form_height",
+      "min": 32,
+      "max": 76,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop form height",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_form_height",
+      "min": 32,
+      "max": 66,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile form height",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "launch_text",
+      "label": "Launch text",
+      "default": "COMING SOON"
+    },
+    {
+      "type": "range",
+      "id": "launch_size",
+      "min": 6,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop launch-text size",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "mobile_launch_size",
+      "min": 6,
+      "max": 15,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile launch-text size",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "launch_spacing",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Space above launch text",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop top padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop bottom padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile top padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background colour",
+      "default": "#F6F6EE"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text and border colour",
+      "default": "#2D1C11"
+    },
+    {
+      "type": "color",
+      "id": "logo_text_color",
+      "label": "Fallback logo colour",
+      "default": "#929899"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Last Remark waitlist"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "password"
+    ]
+  }
+}
+{% endschema %}
