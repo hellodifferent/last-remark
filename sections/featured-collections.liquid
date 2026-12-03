@@ -11,7 +11,20 @@
         --product-list-items-per-row: {{ section.settings.products_per_row_desktop }};
       }
     }
-  </style>
+  
+    {%- if section.settings.custom_grid_gaps -%}
+      #shopify-section-{{ section.id }} .product-list {
+        --product-list-custom-column-gap: {{ section.settings.mobile_column_gap }}px;
+        --product-list-custom-row-gap: {{ section.settings.mobile_row_gap }}px;
+      }
+      @media screen and (min-width: 700px) {
+        #shopify-section-{{ section.id }} .product-list {
+          --product-list-custom-column-gap: {{ section.settings.desktop_column_gap }}px;
+          --product-list-custom-row-gap: {{ section.settings.desktop_row_gap }}px;
+        }
+      }
+    {%- endif -%}
+</style>
 
   {%- assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5 -%}
 
@@ -205,6 +218,56 @@
       "id": "vertical_spacing_factor",
       "label": "Vertical spacing factor",
       "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_grid_gaps",
+      "label": "Use custom grid gaps",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "desktop_column_gap",
+      "label": "Desktop horizontal gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 48,
+      "visible_if": "{{ section.settings.custom_grid_gaps }}"
+    },
+    {
+      "type": "range",
+      "id": "desktop_row_gap",
+      "label": "Desktop vertical gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 64,
+      "visible_if": "{{ section.settings.custom_grid_gaps }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_column_gap",
+      "label": "Mobile horizontal gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 10,
+      "visible_if": "{{ section.settings.custom_grid_gaps }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_row_gap",
+      "label": "Mobile vertical gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 34,
+      "visible_if": "{{ section.settings.custom_grid_gaps }}"
     },
     {
       "type": "header",
