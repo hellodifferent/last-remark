@@ -100,6 +100,19 @@
       {%- endif -%}
     }
   }
+
+    {%- if section.settings.custom_grid_gaps -%}
+      #shopify-section-{{ section.id }} .product-list {
+        --product-list-custom-column-gap: {{ section.settings.mobile_column_gap }}px;
+        --product-list-custom-row-gap: {{ section.settings.mobile_row_gap }}px;
+      }
+      @media screen and (min-width: 700px) {
+        #shopify-section-{{ section.id }} .product-list {
+          --product-list-custom-column-gap: {{ section.settings.desktop_column_gap }}px;
+          --product-list-custom-row-gap: {{ section.settings.desktop_row_gap }}px;
+        }
+      }
+    {%- endif -%}
 </style>
 
 {%- comment -%}
@@ -416,6 +429,56 @@
       "default": 1
     },
     {
+      "type": "checkbox",
+      "id": "custom_grid_gaps",
+      "label": "Use custom grid gaps",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "desktop_column_gap",
+      "label": "Desktop horizontal gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 48,
+      "visible_if": "{{ section.settings.custom_grid_gaps }}"
+    },
+    {
+      "type": "range",
+      "id": "desktop_row_gap",
+      "label": "Desktop vertical gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 64,
+      "visible_if": "{{ section.settings.custom_grid_gaps }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_column_gap",
+      "label": "Mobile horizontal gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 10,
+      "visible_if": "{{ section.settings.custom_grid_gaps }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_row_gap",
+      "label": "Mobile vertical gap",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 34,
+      "visible_if": "{{ section.settings.custom_grid_gaps }}"
+    },
+    {
       "type": "header",
       "content": "t:global.faceting.filters_and_sorting_category"
     },
@@ -508,18 +571,116 @@
         {
           "type": "select",
           "id": "size",
+          "label": "Desktop width",
           "options": [
             {
               "value": "1",
-              "label": "t:sections.main_collection.blocks.push_promo.sizes.1"
+              "label": "1 column"
             },
             {
               "value": "2",
-              "label": "t:sections.main_collection.blocks.push_promo.sizes.2"
+              "label": "2 columns"
+            },
+            {"value":"3","label":"3 columns"},
+            {"value":"full","label":"Full width"}
+          ],
+          "default": "1"
+        },
+        {
+          "type": "select",
+          "id": "mobile_size",
+          "label": "Mobile width",
+          "options": [
+            {
+              "value": "full",
+              "label": "Full width"
+            },
+            {
+              "value": "1",
+              "label": "1 column"
             }
           ],
-          "default": "1",
-          "label": "t:global.sizes.size"
+          "default": "full"
+        },
+        {
+          "type": "select",
+          "id": "aspect_ratio",
+          "label": "Desktop aspect ratio",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Match grid (theme default)"
+            },
+            {
+              "value": "1 / 1",
+              "label": "Square (1:1)"
+            },
+            {
+              "value": "4 / 5",
+              "label": "Portrait (4:5)"
+            },
+            {
+              "value": "3 / 4",
+              "label": "Portrait (3:4)"
+            },
+            {
+              "value": "2 / 3",
+              "label": "Tall portrait (2:3)"
+            },
+            {
+              "value": "9 / 16",
+              "label": "Vertical video (9:16)"
+            },
+            {
+              "value": "4 / 3",
+              "label": "Landscape (4:3)"
+            },
+            {
+              "value": "16 / 9",
+              "label": "Wide (16:9)"
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "select",
+          "id": "mobile_aspect_ratio",
+          "label": "Mobile aspect ratio",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Match grid (theme default)"
+            },
+            {
+              "value": "1 / 1",
+              "label": "Square (1:1)"
+            },
+            {
+              "value": "4 / 5",
+              "label": "Portrait (4:5)"
+            },
+            {
+              "value": "3 / 4",
+              "label": "Portrait (3:4)"
+            },
+            {
+              "value": "2 / 3",
+              "label": "Tall portrait (2:3)"
+            },
+            {
+              "value": "9 / 16",
+              "label": "Vertical video (9:16)"
+            },
+            {
+              "value": "4 / 3",
+              "label": "Landscape (4:3)"
+            },
+            {
+              "value": "16 / 9",
+              "label": "Wide (16:9)"
+            }
+          ],
+          "default": "auto"
         },
         {
           "type": "header",
