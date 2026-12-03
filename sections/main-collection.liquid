@@ -331,14 +331,47 @@
                   collection-desktop-layout="{{ products_desktop_grid_mode }}"
                 >
                   {% liquid
+                    assign skip_next_product = false
                     for product in collection.products
+                      if skip_next_product
+                        assign skip_next_product = false
+                        continue
+                      endif
+
+                      assign current_position = forloop.index
+                      assign next_position = current_position | plus: 1
+                      assign next_product = collection.products[forloop.index]
+                      assign split_block = nil
+                      assign next_position_has_promo = false
+
                       for block in section.blocks
-                        if forloop.parentloop.index == block.settings.position
-                          render 'collection-promo-block', block: block, reveal: true
+                        if block.settings.position == next_position
+                          assign next_position_has_promo = true
                         endif
                       endfor
 
-                      render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: forloop.index, hide_product_information: section.settings.hide_product_information, stacked: true
+                      for block in section.blocks
+                        if block.settings.position == current_position
+                          if block.settings.desktop_layout == 'split' and next_product != blank and next_position_has_promo == false and split_block == nil
+                            assign split_block = block
+                          else
+                            render 'collection-promo-block', block: block, reveal: true
+                          endif
+                        endif
+                      endfor
+
+                      if split_block != nil
+                        echo '<div class="collection-editorial-split">'
+                          render 'collection-promo-block', block: split_block, reveal: true
+                          echo '<div class="collection-editorial-split__products">'
+                            render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: current_position, hide_product_information: section.settings.hide_product_information, stacked: true
+                            render 'product-card', product: next_product, reveal: settings.stagger_products_apparition, position: next_position, hide_product_information: section.settings.hide_product_information, stacked: true
+                          echo '</div>'
+                        echo '</div>'
+                        assign skip_next_product = true
+                      else
+                        render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: current_position, hide_product_information: section.settings.hide_product_information, stacked: true
+                      endif
                     endfor
                   %}
                 </product-list>
@@ -630,6 +663,23 @@
           "min": 1,
           "max": 50,
           "default": 5
+        },
+        {
+          "type": "select",
+          "id": "desktop_layout",
+          "label": "Desktop layout",
+          "options": [
+            {
+              "value": "grid",
+              "label": "Standard grid"
+            },
+            {
+              "value": "split",
+              "label": "Square media + two stacked products"
+            }
+          ],
+          "default": "grid",
+          "info": "Uses the next two products in the collection. Falls back to standard grid if fewer than two products remain or another promotion occupies the next position."
         },
         {
           "type": "select",
