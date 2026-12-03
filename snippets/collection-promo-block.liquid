@@ -7,6 +7,16 @@
 
 {%- liquid
   assign has_media = false
+  assign desktop_ratio = block.settings.aspect_ratio | default: 'auto'
+  assign mobile_ratio = block.settings.mobile_aspect_ratio | default: 'auto'
+  assign desktop_span = block.settings.size | default: '1'
+  assign mobile_span = block.settings.mobile_size | default: 'full'
+  if desktop_span == 'full'
+    assign desktop_span = 99
+  endif
+  if mobile_span == 'full'
+    assign mobile_span = 99
+  endif
 
   if block.settings.media_type == 'image' and block.settings.image != blank
     assign has_media = true
@@ -20,7 +30,9 @@
   {% if reveal %}
     reveal-on-scroll="true"
   {% endif %}
-  style="--product-list-promo-column-span: {{ block.settings.size }};"
+  style="--product-list-promo-column-span: {{ desktop_span }}; --product-list-promo-mobile-span: {{ mobile_span }}; --promo-desktop-ratio: {{ desktop_ratio }}; --promo-mobile-ratio: {{ mobile_ratio }};"
+  data-desktop-ratio="{{ desktop_ratio }}"
+  data-mobile-ratio="{{ mobile_ratio }}"
   {{ block.shopify_attributes }}
 >
   <div
@@ -42,7 +54,7 @@
               >
             {%- endif -%}
 
-            {%- capture sizes -%}(max-width: 700px) 100vw, {% if block.settings.size == '1' %}(max-width: 1000px)calc(100vw / 3), 25vw{% else %}(max-width: 1000px)calc((100vw / 1.5)), 50vw{% endif %}{%- endcapture -%}
+            {%- capture sizes -%}(max-width: 699px) {% if mobile_span == 99 %}100vw{% else %}50vw{% endif %}, {% if desktop_span == 99 %}100vw{% elsif desktop_span == "1" %}50vw{% elsif desktop_span == "2" %}75vw{% else %}100vw{% endif %}{%- endcapture -%}
 
             {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy', sizes: sizes, widths: '800,1200,1800,2400,2800,3200' -}}
           </picture>
