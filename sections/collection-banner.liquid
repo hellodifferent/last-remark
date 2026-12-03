@@ -38,6 +38,30 @@
 
 {%- assign text_alignment = section.settings.text_alignment | replace: 'left', 'start' | replace: 'right', 'end' -%}
 
+{%- if section.settings.use_custom_vertical_padding -%}
+  <style>
+    #shopify-section-{{ section.id }} .collection-banner__text-spacing {
+      padding-block-start: calc({{ section.settings.mobile_padding_top }}px + var(--section-vertical-spacing-block-start-compensation, 0px));
+      padding-block-end: {{ section.settings.mobile_padding_bottom }}px;
+    }
+
+    #shopify-section-{{ section.id }} .collection-banner .content-over-media > .prose {
+      padding-block: {{ section.settings.mobile_padding_top }}px {{ section.settings.mobile_padding_bottom }}px;
+    }
+
+    @media screen and (min-width: 700px) {
+      #shopify-section-{{ section.id }} .collection-banner__text-spacing {
+        padding-block-start: calc({{ section.settings.desktop_padding_top }}px + var(--section-vertical-spacing-block-start-compensation, 0px));
+        padding-block-end: {{ section.settings.desktop_padding_bottom }}px;
+      }
+
+      #shopify-section-{{ section.id }} .collection-banner .content-over-media > .prose {
+        padding-block: {{ section.settings.desktop_padding_top }}px {{ section.settings.desktop_padding_bottom }}px;
+      }
+    }
+  </style>
+{%- endif -%}
+
 {%- if show_image -%}
   <style>
     #shopify-section-{{ section.id }} {
@@ -91,7 +115,7 @@
   </collection-banner>
 {%- elsif collection_content != blank -%}
   <div class="color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
-    <div class="relative section-spacing section-spacing--tight">
+    <div class="relative section-spacing section-spacing--tight collection-banner__text-spacing">
       <div class="container container--{{ section.settings.content_width }} container--align-{{ text_alignment }}">
         {{- collection_breadcrumb -}}
 
@@ -109,6 +133,61 @@
   "class": "shopify-section--collection-banner",
   "tag": "section",
   "settings": [
+    {
+      "type": "header",
+      "content": "Vertical padding"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_vertical_padding",
+      "label": "Use custom vertical padding",
+      "default": false,
+      "info": "Controls the text-only banner spacing, or the text padding within an image banner. Image banner height is still controlled by Image size."
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "label": "Desktop top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.use_custom_vertical_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "label": "Desktop bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.use_custom_vertical_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ section.settings.use_custom_vertical_padding }}"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ section.settings.use_custom_vertical_padding }}"
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",
