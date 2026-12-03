@@ -46,10 +46,41 @@
         "overlay_color": "#201e1e",
         "overlay_opacity": 30
       }
+    },
+    "rich_text_i83Hyp": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_GHpkUP": {
+          "type": "heading",
+          "settings": {
+            "text": "Heading",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_PCbg4U": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_GHpkUP",
+        "richtext_PCbg4U"
+      ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "content_width": "xs",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
     }
   },
   "order": [
     "main",
-    "image_with_text_overlay_Fcqqp6"
+    "image_with_text_overlay_Fcqqp6",
+    "rich_text_i83Hyp"
   ]
 }
