@@ -76,8 +76,8 @@
         "link-2": {
           "type": "link",
           "settings": {
-            "text": "Commitments",
-            "url": ""
+            "text": "Our range",
+            "url": "shopify://collections/shop"
           }
         }
       },
@@ -100,9 +100,9 @@
         "collection-1": {
           "type": "collection",
           "settings": {
-            "collection": "",
-            "products_count": 8,
-            "title": "Women",
+            "collection": "shop",
+            "products_count": 2,
+            "title": "",
             "link_url": "",
             "link_text": ""
           }
@@ -132,6 +132,7 @@
         "image-with-text-1": {
           "type": "image_with_text",
           "settings": {
+            "image": "shopify://shop_images/3d9179258f48caaa504f7f1f5c954c22-xlarge.jpg",
             "subheading": "#1",
             "title": "The Design",
             "content": "<p>Each piece is designed with your needs at heart. All products are imagined and developed in our studio, where ideas often stem from the thoughtful feedback we receive throughout the year.</p>",
@@ -143,6 +144,7 @@
         "image-with-text-2": {
           "type": "image_with_text",
           "settings": {
+            "image": "shopify://shop_images/F3DE08D1-4E4F-4DE3-BB38-29D819DB4C28.jpg",
             "subheading": "#2",
             "title": "Our commitments",
             "content": "<p>From the very beginning, responsibility has been a core value — both towards you and the environment. From design to distribution, each step is approached with care to create pieces that are timeless, high quality, and fairly priced.</p>",
@@ -157,42 +159,16 @@
         "image-with-text-2"
       ],
       "settings": {
-        "color_scheme": "scheme-3",
+        "color_scheme": "scheme-1",
         "image_position": "start",
         "text_alignment": "center",
         "heading_tag": "h3",
-        "overlay_color": "#201e1e",
-        "overlay_opacity": 20
+        "overlay_color": "#FFFFFF",
+        "overlay_opacity": 0
       }
     },
     "video": {
       "type": "video",
-      "blocks": {
-        "subheading-1": {
-          "type": "subheading",
-          "settings": {
-            "text": "Made in Italy"
-          }
-        },
-        "heading-1": {
-          "type": "heading",
-          "settings": {
-            "text": "Finest handmade",
-            "heading_tag": "h2"
-          }
-        },
-        "play-1": {
-          "type": "play",
-          "settings": {
-            "icon_color": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "subheading-1",
-        "heading-1",
-        "play-1"
-      ],
       "settings": {
         "autoplay": true,
         "show_controls": false,
@@ -224,137 +200,6 @@
         "overlay_color": "#201e1e",
         "overlay_opacity": 30
       }
-    },
-    "multiple-media-with-text": {
-      "type": "multiple-media-with-text",
-      "blocks": {
-        "image-1": {
-          "type": "image",
-          "settings": {
-            "rotation": 0
-          }
-        },
-        "image-2": {
-          "type": "image",
-          "settings": {
-            "rotation": 0
-          }
-        }
-      },
-      "block_order": [
-        "image-1",
-        "image-2"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "reveal_on_scroll": true,
-        "separate_section_with_border": true,
-        "media_position_desktop": "after_text",
-        "media_position_mobile": "before_text",
-        "media_layout": "overlap",
-        "media_alignment": "end",
-        "media_alignment_offset": 80,
-        "media_mobile_alignment_offset": 40,
-        "text_alignment": "center",
-        "subheading": "collaboration",
-        "title": "Us x them",
-        "heading_style": "h3",
-        "content": "<p>Born from the meeting of a minimalist creative and a timeless design studio, this collection combines refined aesthetics with thoughtful craftsmanship. Their shared vision results in pieces that are both elegant and understated.</p>",
-        "button_1_text": "discover",
-        "button_1_link": "",
-        "button_1_style": "solid",
-        "button_2_text": "",
-        "button_2_link": "",
-        "button_2_style": "solid"
-      }
-    },
-    "multi-column": {
-      "type": "multi-column",
-      "blocks": {
-        "image-with-text-1": {
-          "type": "image_with_text",
-          "settings": {
-            "title": "The design",
-            "heading_tag": "h4",
-            "content": "<p>Every product is imagined and developed in our studio, with a focus on both form and function.</p>",
-            "link_url": "",
-            "link_text": ""
-          }
-        },
-        "image-with-text-2": {
-          "type": "image_with_text",
-          "settings": {
-            "title": "Materials",
-            "heading_tag": "h4",
-            "content": "<p>Our materials come from hides sourced as byproducts of the food industry. We collaborate exclusively with trusted tanneries based in Italy, France, and Spain.</p>",
-            "link_url": "",
-            "link_text": ""
-          }
-        },
-        "image-with-text-3": {
-          "type": "image_with_text",
-          "settings": {
-            "title": "The know-how",
-            "heading_tag": "h4",
-            "content": "<p>Every step of the process follows the rigorous standards of traditional leatherworking—ensuring durability, precision, and lasting quality.</p>",
-            "link_url": "",
-            "link_text": ""
-          }
-        }
-      },
-      "block_order": [
-        "image-with-text-1",
-        "image-with-text-2",
-        "image-with-text-3"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "separate_section_with_border": true,
-        "columns_per_row": 3,
-        "stack_on_mobile": false,
-        "overlap_image": false,
-        "content_alignment": "center",
-        "text_alignment": "center",
-        "spacing": "md",
-        "subheading": "About us",
-        "title": "From A to Z",
-        "heading_style": "h2",
-        "content": ""
-      }
-    },
-    "image-with-text-overlay-2": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "heading-1": {
-          "type": "heading",
-          "settings": {
-            "text": "Our values",
-            "heading_tag": "h3"
-          }
-        },
-        "richtext-1": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>We aspire to be a brand of the 21st century: 100% online and without any intermediary.<br/>From you to us directly.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "heading-1",
-        "richtext-1"
-      ],
-      "settings": {
-        "color_scheme": "scheme-4",
-        "image_size": "auto",
-        "allow_transparent_header": false,
-        "reveal_on_scroll": true,
-        "remove_vertical_spacing": true,
-        "content_width": "xs",
-        "mobile_text_position": "place-self-center text-center",
-        "desktop_text_position": "sm:place-self-center sm:text-center",
-        "overlay_color": "#201e1e",
-        "overlay_opacity": 30
-      }
     }
   },
   "order": [
@@ -363,9 +208,6 @@
     "featured-collections-1",
     "images-with-text-scroll",
     "video",
-    "countdown",
-    "multiple-media-with-text",
-    "multi-column",
-    "image-with-text-overlay-2"
+    "countdown"
   ]
 }
