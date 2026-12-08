@@ -56,6 +56,9 @@
   #shopify-section-{{ section.id }} {
     --product-list-horizontal-spacing-factor: {{ section.settings.horizontal_spacing_factor }};
     --product-list-vertical-spacing-factor: {{ section.settings.vertical_spacing_factor }};
+    --collection-card-alignment: {{ section.settings.product_card_alignment | default: 'start' }};
+    --collection-card-image-ratio: {% assign card_ratio = settings.product_image_aspect_ratio | split: '_' | first %}{% case card_ratio %}{% when 'short' %}4 / 3{% when 'square' %}1{% when 'portrait' %}4 / 5{% when 'tall' %}2 / 3{% else %}auto{% endcase %};
+    --collection-card-image-fit: {% if settings.product_image_aspect_ratio contains 'crop' %}cover{% else %}contain{% endif %};
 
     {% comment %}On mobile, it's simple! No sidebar or whatever{% endcomment %}
     --collection-items-per-row-medium: 2;
@@ -326,7 +329,7 @@
 
                 <product-list
                   id="product-list-{{ section.id }}"
-                  class="product-list"
+                  class="product-list {% unless section.settings.product_card_sizing == 'stretch' %}product-list--natural-cards{% endunless %}"
                   collection-mobile-layout="{{ products_mobile_grid_mode }}"
                   collection-desktop-layout="{{ products_desktop_grid_mode }}"
                 >
@@ -407,6 +410,44 @@
     {
       "type": "header",
       "content": "t:global.product_list.product_list_category"
+    },
+    {
+      "type": "select",
+      "id": "product_card_sizing",
+      "label": "Product card sizing",
+      "options": [
+        {
+          "value": "natural",
+          "label": "Use product image ratio"
+        },
+        {
+          "value": "stretch",
+          "label": "Match media height (original)"
+        }
+      ],
+      "default": "natural",
+      "info": "Keeps cards at the image ratio selected in Theme settings > Product cards, even beside taller image or video blocks."
+    },
+    {
+      "type": "select",
+      "id": "product_card_alignment",
+      "label": "Product card vertical alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "start",
+      "visible_if": "{{ section.settings.product_card_sizing == 'natural' }}"
     },
     {
       "type": "range",
@@ -694,8 +735,14 @@
               "value": "2",
               "label": "2 columns"
             },
-            {"value":"3","label":"3 columns"},
-            {"value":"full","label":"Full width"}
+            {
+              "value": "3",
+              "label": "3 columns"
+            },
+            {
+              "value": "full",
+              "label": "Full width"
+            }
           ],
           "default": "1"
         },
