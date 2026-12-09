@@ -12,7 +12,15 @@
     "main": {
       "type": "campaign-blog-posts",
       "settings": {
-        "page_heading": true
+        "color_scheme": "",
+        "blog": "",
+        "title": "",
+        "page_heading": true,
+        "heading_style": "h3",
+        "posts_per_page": 8,
+        "show_excerpt": true,
+        "image_ratio": "3 / 4",
+        "grid_gap": 24
       }
     }
   },

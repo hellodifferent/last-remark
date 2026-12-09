@@ -24,7 +24,7 @@
         "heading_cTfJbB": {
           "type": "heading",
           "settings": {
-            "text": "ABOUT LAST REMARK",
+            "text": "From the desk of Last Remark.",
             "heading_tag": "h4"
           }
         }
@@ -53,14 +53,14 @@
         "heading_GHpkUP": {
           "type": "heading",
           "settings": {
-            "text": "Heading",
+            "text": "A study of what we carry and why.",
             "heading_tag": "h1"
           }
         },
         "richtext_PCbg4U": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+            "content": "<p>Last Remark is an Australian accessories brand interested in the relationship between the things we carry and the lives we lead. What we take with us. What we leave behind. The small, often personal systems that allow us to move from one part of the day to the next. There is a certain satisfaction in knowing exactly where something is.</p><p>We design with this in mind.</p>"
           }
         }
       },
@@ -114,8 +114,50 @@
         "image_position": "start",
         "text_alignment": "center",
         "heading_tag": "h3",
-        "overlay_color": "#FFFFFF",
+        "overlay_color": "#ffffff",
         "overlay_opacity": 0
+      }
+    },
+    "rich_text_cLGjE9": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_h4VetK": {
+          "type": "heading",
+          "settings": {
+            "text": "Everything has a place.",
+            "heading_tag": "h1"
+          }
+        },
+        "heading_tfm9CT": {
+          "type": "heading",
+          "settings": {
+            "text": "Life rarely does.",
+            "heading_tag": "h1"
+          }
+        },
+        "button_XnhjyD": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "Last Remark: Pack Accordingly",
+            "url": "shopify://products/the-trapezoid-tote-black",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_h4VetK",
+        "heading_tfm9CT",
+        "button_XnhjyD"
+      ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "content_width": "xs",
+        "text_position": "center",
+        "remove_vertical_spacing": false
       }
     }
   },
@@ -123,6 +165,7 @@
     "main",
     "image_with_text_overlay_Fcqqp6",
     "rich_text_i83Hyp",
-    "images-with-text-scroll"
+    "images-with-text-scroll",
+    "rich_text_cLGjE9"
   ]
 }
