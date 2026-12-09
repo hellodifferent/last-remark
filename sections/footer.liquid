@@ -53,7 +53,7 @@
                   {%- capture text_social_links -%}{%- render 'footer-social-links', block: block -%}{%- endcapture -%}
                   {%- if text_social_links != blank or block.settings.image != blank or block.settings.title != blank or block.settings.content != blank or shop.features.follow_on_shop? and block.settings.enable_follow_on_shop -%}
                     <div class="footer__text-block">
-                      <div class="v-stack gap-4 sm:gap-5">
+                      <div class="v-stack gap-2 sm:gap-3">
                         {%- if block.settings.image != blank -%}
                           {%- capture sizes -%}{{ block.settings.image_width }}px{%- endcapture -%}
                           {%- capture widths -%}{{ block.settings.image_width }}, {{ block.settings.image_width | times: 2 | at_most: block.settings.image.width }}{%- endcapture -%}
