@@ -94,10 +94,10 @@
         "links_xkfMqt": {
           "type": "links",
           "settings": {
-            "menu": "main-menu",
+            "menu": "customer-account-main-menu",
             "collapse_on_mobile": false,
             "show_menu_title": true,
-            "menu_title": ""
+            "menu_title": "Client Care"
           }
         },
         "newsletter": {
