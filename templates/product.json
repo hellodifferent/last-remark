@@ -44,7 +44,7 @@
         "text_jHcmRi": {
           "type": "text",
           "settings": {
-            "text": "<p>A bag for the day that rarely ends where it started.</p>"
+            "text": "<p>{{ product.metafields.custom.short_description | metafield_tag }}</p>"
           }
         },
         "sibling_product_swatches_zjxQC7": {
