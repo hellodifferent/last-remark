@@ -88,8 +88,8 @@
         "show_separation_border": true,
         "reduce_padding": true,
         "logo": "shopify://shop_images/Clay.png",
-        "logo_max_width": 130,
-        "logo_mobile_max_width": 80,
+        "logo_max_width": 170,
+        "logo_mobile_max_width": 120,
         "menu": "main-menu",
         "sidebar_menu": "",
         "customer_account_menu": "customer-account-main-menu",
@@ -106,7 +106,8 @@
         "show_country_name": false,
         "show_country_flag": true,
         "show_locale_selector": false,
-        "transparent_header_text_color": "#ffffff"
+        "transparent_header_text_color": "#ffffff",
+        "transparent_logo": "shopify://shop_images/Antique_White.svg"
       }
     }
   },
