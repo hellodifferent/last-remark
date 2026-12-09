@@ -18,7 +18,7 @@
             "image": "shopify://shop_images/000121460017.jpg",
             "subheading": "",
             "title": "COLLECTION 01",
-            "heading_style": "h1",
+            "heading_style": "h3",
             "mobile_text_position": "place-self-end-center text-center",
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
             "content_max_width": 780,
@@ -62,7 +62,7 @@
           "type": "heading",
           "settings": {
             "text": "An ongoing study of what we carry and why.",
-            "heading_tag": "h2"
+            "heading_tag": "h4"
           }
         },
         "link-1": {
@@ -139,7 +139,7 @@
           "type": "image_with_text",
           "settings": {
             "image": "shopify://shop_images/Look3.1.jpg",
-            "subheading": "#1",
+            "subheading": "01",
             "title": "The Trapezoid Tote",
             "content": "<p>One bag. For the day that doesn’t go as planned. In Black and Espresso.</p>",
             "link_text": "Shop now",
@@ -151,7 +151,7 @@
           "type": "image_with_text",
           "settings": {
             "image": "shopify://shop_images/F3DE08D1-4E4F-4DE3-BB38-29D819DB4C28.jpg",
-            "subheading": "#2",
+            "subheading": "02",
             "title": "The P.S. Pouch",
             "content": "<p>Some things deserve a place of their own. Meet the P.S. Pouch, the detachable companion to every Trapezoid Tote.</p>",
             "link_text": "Shop now",
