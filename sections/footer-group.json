@@ -78,17 +78,17 @@
             "image_width": 160,
             "link": "",
             "title": "",
-            "content": "<p>A study of what we carry and why.</p>",
+            "content": "<h6>A study of what we carry and why.</h6>",
             "enable_follow_on_shop": false
           }
         },
         "links": {
           "type": "links",
           "settings": {
-            "menu": "main-menu",
+            "menu": "main-menu-footer",
             "collapse_on_mobile": false,
             "show_menu_title": true,
-            "menu_title": ""
+            "menu_title": "SHOP"
           }
         },
         "links_xkfMqt": {
