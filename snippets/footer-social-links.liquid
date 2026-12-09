@@ -1,0 +1,25 @@
+{%- doc -%}
+  Render text social links using the theme and brand social destinations.
+  @param {object} block - the footer Text block
+{%- enddoc -%}
+{%- if block.settings.show_social_links -%}
+  {%- assign networks = 'instagram|Instagram,tiktok|TikTok,facebook|Facebook,twitter|X,threads|Threads,pinterest|Pinterest,youtube|YouTube,vimeo|Vimeo,linkedin|LinkedIn,snapchat|Snapchat,whatsapp|WhatsApp,tumblr|Tumblr,wechat|WeChat,reddit|Reddit,line|LINE,spotify|Spotify' | split: ',' -%}
+  {%- capture links -%}
+    {%- for network in networks -%}
+      {%- liquid
+        assign parts = network | split: '|'
+        assign network_key = parts.first
+        assign setting_key = 'social_' | append: network_key
+        assign social_url = settings[setting_key] | default: shop.brand.metafields.social_links[network_key]
+      -%}
+      {%- if social_url != blank -%}
+        <li><a href="{{ social_url | escape }}" class="link-faded" target="_blank" rel="noopener">{{ parts.last }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if links != blank -%}
+    <ul class="footer__text-socials footer__text-socials--{{ block.settings.social_case | default: 'uppercase' }} {% if block.settings.social_text_style == 'h6' %}h6{% endif %} unstyled-list" style="padding-block-start: {{ block.settings.social_padding_top | default: 20 }}px">
+      {{- links -}}
+    </ul>
+  {%- endif -%}
+{%- endif -%}

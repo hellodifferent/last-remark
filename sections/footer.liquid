@@ -50,36 +50,40 @@
                   {%- endif -%}
 
                 {%- when 'text' -%}
-                  {%- if block.settings.image != blank or block.settings.title != blank or block.settings.content != blank or shop.features.follow_on_shop? and block.settings.enable_follow_on_shop -%}
-                    <div class="v-stack gap-4 sm:gap-5">
-                      {%- if block.settings.image != blank -%}
-                        {%- capture sizes -%}{{ block.settings.image_width }}px{%- endcapture -%}
-                        {%- capture widths -%}{{ block.settings.image_width }}, {{ block.settings.image_width | times: 2 | at_most: block.settings.image.width }}{%- endcapture -%}
-                        {%- capture style -%}--image-max-width: {{ block.settings.image_width }}px{%- endcapture -%}
+                  {%- capture text_social_links -%}{%- render 'footer-social-links', block: block -%}{%- endcapture -%}
+                  {%- if text_social_links != blank or block.settings.image != blank or block.settings.title != blank or block.settings.content != blank or shop.features.follow_on_shop? and block.settings.enable_follow_on_shop -%}
+                    <div class="footer__text-block">
+                      <div class="v-stack gap-4 sm:gap-5">
+                        {%- if block.settings.image != blank -%}
+                          {%- capture sizes -%}{{ block.settings.image_width }}px{%- endcapture -%}
+                          {%- capture widths -%}{{ block.settings.image_width }}, {{ block.settings.image_width | times: 2 | at_most: block.settings.image.width }}{%- endcapture -%}
+                          {%- capture style -%}--image-max-width: {{ block.settings.image_width }}px{%- endcapture -%}
 
-                        {%- if block.settings.link != blank -%}
-                          <a href="{{ block.settings.link }}">
+                          {%- if block.settings.link != blank -%}
+                            <a href="{{ block.settings.link }}">
+                              {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: sizes, widths: widths, style: style, loading: 'lazy', class: 'constrained-image' -}}
+                            </a>
+                          {%- else -%}
                             {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: sizes, widths: widths, style: style, loading: 'lazy', class: 'constrained-image' -}}
-                          </a>
-                        {%- else -%}
-                          {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: sizes, widths: widths, style: style, loading: 'lazy', class: 'constrained-image' -}}
+                          {%- endif -%}
                         {%- endif -%}
-                      {%- endif -%}
-                      {%- if block.settings.title != blank -%}
-                        <p class="h6">{{ block.settings.title }}</p>
-                      {%- endif -%}
+                        {%- if block.settings.title != blank -%}
+                          <p class="h6">{{ block.settings.title }}</p>
+                        {%- endif -%}
 
-                      {%- if block.settings.content != blank -%}
-                        <div class="prose text-subdued">
-                          {{- block.settings.content -}}
-                        </div>
-                      {%- endif -%}
+                        {%- if block.settings.content != blank -%}
+                          <div class="prose text-subdued">
+                            {{- block.settings.content -}}
+                          </div>
+                        {%- endif -%}
 
-                      {%- if shop.features.follow_on_shop? and block.settings.enable_follow_on_shop -%}
-                        <div class="follow-on-shop">
-                          {{- shop | login_button: action: 'follow' -}}
-                        </div>
-                      {%- endif -%}
+                        {%- if shop.features.follow_on_shop? and block.settings.enable_follow_on_shop -%}
+                          <div class="follow-on-shop">
+                            {{- shop | login_button: action: 'follow' -}}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                      {{- text_social_links -}}
                     </div>
                   {%- endif -%}
 
@@ -248,10 +252,32 @@
           </div>
         {%- endif -%}
 
+        <div class="footer__legal-row">
         <p class="heading text-subdued text-xxs">
           © {{ 'now' | date: '%Y' }} - {{ shop.name }}
           {%- if section.settings.show_powered_by_shopify -%}{{ powered_by_link }}{%- endif -%}
         </p>
+
+          {%- if section.settings.show_policy_links -%}
+            {%- capture policy_links -%}
+              {%- if section.settings.policy_menu.links.size > 0 -%}
+                {%- for policy_link in section.settings.policy_menu.links -%}
+                  <li><a href="{{ policy_link.url }}" class="link-faded">{{ policy_link.title | escape }}</a></li>
+                {%- endfor -%}
+              {%- else -%}
+                {%- if shop.terms_of_service != blank -%}
+                  <li><a href="{{ shop.terms_of_service.url }}" class="link-faded">{{ shop.terms_of_service.title | escape }}</a></li>
+                {%- endif -%}
+                {%- if shop.privacy_policy != blank -%}
+                  <li><a href="{{ shop.privacy_policy.url }}" class="link-faded">{{ shop.privacy_policy.title | escape }}</a></li>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- if policy_links != blank -%}
+              <ul class="footer__policy-links unstyled-list text-xxs">{{- policy_links -}}</ul>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
 
         {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
           <ul class="payment-methods unstyled-list">
@@ -362,6 +388,19 @@
       "id": "show_locale_selector",
       "label": "t:global.localization.show_locale_selector",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy_links",
+      "label": "Show policy links beside copyright",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "policy_menu",
+      "label": "Policy menu (optional)",
+      "info": "Leave blank to show the store’s Terms of Service and Privacy Policy.",
+      "visible_if": "{{ section.settings.show_policy_links }}"
     }
   ],
   "blocks": [
@@ -448,6 +487,62 @@
           "label": "t:sections.footer.blocks.text.show_follow_on_shop",
           "info": "t:sections.footer.blocks.text.show_follow_on_shop_info",
           "default": true
+        },
+        {
+          "type": "header",
+          "content": "Social links"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_social_links",
+          "label": "Show social links",
+          "default": true,
+          "info": "Uses Theme settings > Social media, with Shopify brand links as a fallback."
+        },
+        {
+          "type": "range",
+          "id": "social_padding_top",
+          "label": "Padding above social links",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 20,
+          "visible_if": "{{ block.settings.show_social_links }}"
+        },
+        {
+          "type": "select",
+          "id": "social_text_style",
+          "label": "Social text style",
+          "options": [
+            {
+              "value": "h6",
+              "label": "H6 heading"
+            },
+            {
+              "value": "paragraph",
+              "label": "Paragraph"
+            }
+          ],
+          "default": "paragraph",
+          "visible_if": "{{ block.settings.show_social_links }}"
+        },
+        {
+          "type": "select",
+          "id": "social_case",
+          "label": "Social letter case",
+          "options": [
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "sentence",
+              "label": "Sentence case"
+            }
+          ],
+          "default": "uppercase",
+          "visible_if": "{{ block.settings.show_social_links }}"
         }
       ]
     },
