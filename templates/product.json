@@ -33,13 +33,6 @@
           "disabled": true,
           "settings": {}
         },
-        "description": {
-          "type": "description",
-          "settings": {
-            "collapse_content": false,
-            "show_below_gallery": false
-          }
-        },
         "disclosures": {
           "type": "disclosures",
           "disabled": true,
@@ -51,7 +44,7 @@
         "text_jHcmRi": {
           "type": "text",
           "settings": {
-            "text": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit consectetur ducimus</p>"
+            "text": "<p>A bag for the day that rarely ends where it started.</p>"
           }
         },
         "sibling_product_swatches_zjxQC7": {
@@ -96,8 +89,16 @@
             "payment_button_text_color": ""
           }
         },
+        "description": {
+          "type": "description",
+          "settings": {
+            "collapse_content": false,
+            "show_below_gallery": false
+          }
+        },
         "accordion_NHcnfa": {
           "type": "accordion",
+          "disabled": true,
           "settings": {
             "show_below_gallery": false,
             "icon": "none",
@@ -156,13 +157,13 @@
         "price",
         "payment_terms",
         "separator",
-        "description",
         "disclosures",
         "text_jHcmRi",
         "sibling_product_swatches_zjxQC7",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "description",
         "accordion_NHcnfa",
         "accordion_cia69x",
         "accordion_9Xp7LQ",
@@ -177,7 +178,7 @@
         "product_info_size": 35,
         "show_sticky_add_to_cart": false,
         "center_basic_info": false,
-        "desktop_media_layout": "grid",
+        "desktop_media_layout": "grid_2x_highlighted",
         "desktop_media_grid_gap": 0,
         "mobile_controls": "thumbnails",
         "enable_media_autoplay": true,
