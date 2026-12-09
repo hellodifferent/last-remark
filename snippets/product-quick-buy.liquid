@@ -33,7 +33,7 @@
         {%- endif -%}
 
         <div class="quick-buy-modal__mobile-info v-stack gap-1 justify-center text-center sm:hidden">
-          <a href="{{ product.url }}" class="product-title h6">{{ product.title }}</a>
+          <a href="{{ product.url }}" class="product-title h5">{{ product.title }}</a>
 
           {%- if product.selected_or_first_available_variant != null -%}
             {% render 'price-list', product: product, variant: product.selected_or_first_available_variant, hide_unit_price: true, context: 'card' %}
