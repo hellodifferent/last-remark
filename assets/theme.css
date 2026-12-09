@@ -8703,7 +8703,7 @@ ul {
   height: auto;
   max-height: none;
   aspect-ratio: var(--collection-card-image-ratio, auto);
-  object-fit: var(--collection-card-image-fit, contain);
+  object-fit: var(--collection-card-image-fit, cover);
 }
 
 @media screen and (min-width: 1000px) {
@@ -8728,4 +8728,8 @@ ul {
   .collection .product-list:has(.product-list__promo[data-mobile-placement]) {
     grid-auto-flow: row;
   }
+}
+
+.collection .product-list .product-card .product-card__image {
+  object-fit: cover;
 }
