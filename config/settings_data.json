@@ -37,6 +37,8 @@
     "product_image_aspect_ratio": "portrait",
     "show_product_rating": false,
     "cart_show_free_shipping_bar": false,
+    "social_instagram": "https://www.instagram.com/lastremark_/",
+    "social_tiktok": "https://www.tiktok.com/@lastremark__?lang=en",
     "content_for_index": [],
     "blocks": {
       "855628211100114053": {
