@@ -23,7 +23,7 @@
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
             "content_max_width": 780,
             "button_1_text": "SHOP THE SET",
-            "button_1_link": "shopify://products/the-trapezoid-tote-black",
+            "button_1_link": "shopify://products/the-trapezoid-tote-brown",
             "button_1_style": "outline",
             "button_1_background": "#ffffff",
             "button_1_text_color": "#201e1e",
@@ -143,7 +143,7 @@
             "title": "The Trapezoid Tote",
             "content": "<p>One bag. For the day that doesn’t go as planned. In Black and Espresso.</p>",
             "link_text": "Shop now",
-            "link_url": "shopify://products/the-trapezoid-tote-black",
+            "link_url": "shopify://products/the-trapezoid-tote-brown",
             "link_style": "link"
           }
         },
@@ -155,7 +155,7 @@
             "title": "The P.S. Pouch",
             "content": "<p>Some things deserve a place of their own. Meet the P.S. Pouch, the detachable companion to every Trapezoid Tote.</p>",
             "link_text": "Shop now",
-            "link_url": "shopify://products/the-trapezoid-tote-black",
+            "link_url": "shopify://products/the-trapezoid-tote-brown",
             "link_style": "link"
           }
         }
