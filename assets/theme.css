@@ -8718,3 +8718,14 @@ ul {
     align-self: start;
   }
 }
+
+@media screen and (max-width: 699px) {
+  .collection .product-list .product-card,
+  .collection .product-list .product-list__promo {
+    order: var(--collection-mobile-order, 0);
+  }
+
+  .collection .product-list:has(.product-list__promo[data-mobile-placement]) {
+    grid-auto-flow: row;
+  }
+}

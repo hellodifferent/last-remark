@@ -358,22 +358,22 @@
                           if block.settings.desktop_layout == 'split' and next_product != blank and next_position_has_promo == false and split_block == nil
                             assign split_block = block
                           else
-                            render 'collection-promo-block', block: block, reveal: true
+                            render 'collection-promo-block', block: block, reveal: true, mobile_position: current_position
                           endif
                         endif
                       endfor
 
                       if split_block != nil
                         echo '<div class="collection-editorial-split">'
-                          render 'collection-promo-block', block: split_block, reveal: true
+                          render 'collection-promo-block', block: split_block, reveal: true, mobile_position: current_position
                           echo '<div class="collection-editorial-split__products">'
-                            render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: current_position, hide_product_information: section.settings.hide_product_information, stacked: true
-                            render 'product-card', product: next_product, reveal: settings.stagger_products_apparition, position: next_position, hide_product_information: section.settings.hide_product_information, stacked: true
+                            render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: current_position, hide_product_information: section.settings.hide_product_information, stacked: true, collection_mobile_position: current_position
+                            render 'product-card', product: next_product, reveal: settings.stagger_products_apparition, position: next_position, hide_product_information: section.settings.hide_product_information, stacked: true, collection_mobile_position: next_position
                           echo '</div>'
                         echo '</div>'
                         assign skip_next_product = true
                       else
-                        render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: current_position, hide_product_information: section.settings.hide_product_information, stacked: true
+                        render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: current_position, hide_product_information: section.settings.hide_product_information, stacked: true, collection_mobile_position: current_position
                       endif
                     endfor
                   %}
@@ -721,6 +721,23 @@
           ],
           "default": "grid",
           "info": "Uses the next two products in the collection. Falls back to standard grid if fewer than two products remain or another promotion occupies the next position."
+        },
+        {
+          "type": "select",
+          "id": "mobile_placement",
+          "label": "Mobile media placement",
+          "options": [
+            {
+              "value": "before",
+              "label": "Before products"
+            },
+            {
+              "value": "after",
+              "label": "After products"
+            }
+          ],
+          "default": "before",
+          "info": "On mobile, places this media tile before or after the next two products at its configured position. Desktop order is unchanged."
         },
         {
           "type": "select",

@@ -13,6 +13,7 @@
   @param {boolean} [show_swatches] - show or not the swatches. The swatch type is inferred from setting, and will default to true if nothing is set
   @param {boolean} [hide_product_information] - if set to true, all content (vendor, badge, title...) are not rendered, to create image-based grid
   @param {string} [quick_buy_context] - a unique text to dissociate quick buy if the same product is embedded multiple times
+  @param {number} [collection_mobile_position] - product position for collection mobile ordering
   @param {object} [section]
   @param {object} [block]
 {%- enddoc -%}
@@ -41,6 +42,7 @@
 
 <product-card
   class="product-card"
+  {% if collection_mobile_position != blank %}style="--collection-mobile-order: {{ collection_mobile_position | times: 10 }}"{% endif %}
   {% if reveal %}
     reveal-on-scroll="true"
   {% endif %}

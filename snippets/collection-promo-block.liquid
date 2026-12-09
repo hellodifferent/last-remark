@@ -2,11 +2,16 @@
   This snippet is used to output a collection promo block inside a collection template.
 
   @param {object} block - the section block object containing settings and other attributes
+  @param {number} [mobile_position] - product position for mobile ordering
   @param {boolean} reveal - whether to add the reveal-on-scroll attribute for scroll animations
 {%- enddoc -%}
 
 {%- liquid
   assign has_media = false
+  assign mobile_order = mobile_position | default: block.settings.position | times: 10 | minus: 1
+  if block.settings.mobile_placement == 'after'
+    assign mobile_order = mobile_order | plus: 12
+  endif
   assign desktop_ratio = block.settings.aspect_ratio | default: 'auto'
   assign mobile_ratio = block.settings.mobile_aspect_ratio | default: 'auto'
   assign desktop_span = block.settings.size | default: '1'
@@ -30,7 +35,8 @@
   {% if reveal %}
     reveal-on-scroll="true"
   {% endif %}
-  style="--product-list-promo-column-span: {{ desktop_span }}; --product-list-promo-mobile-span: {{ mobile_span }}; --promo-desktop-ratio: {{ desktop_ratio }}; --promo-mobile-ratio: {{ mobile_ratio }};"
+  style="--collection-mobile-order: {{ mobile_order }}; --product-list-promo-column-span: {{ desktop_span }}; --product-list-promo-mobile-span: {{ mobile_span }}; --promo-desktop-ratio: {{ desktop_ratio }}; --promo-mobile-ratio: {{ mobile_ratio }};"
+  data-mobile-placement="{{ block.settings.mobile_placement | default: 'before' }}"
   data-desktop-ratio="{{ desktop_ratio }}"
   data-mobile-ratio="{{ mobile_ratio }}"
   {{ block.shopify_attributes }}
