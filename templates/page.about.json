@@ -54,7 +54,7 @@
           "type": "heading",
           "settings": {
             "text": "A study of what we carry and why.",
-            "heading_tag": "h1"
+            "heading_tag": "h4"
           }
         },
         "richtext_PCbg4U": {
@@ -84,11 +84,11 @@
           "type": "image_with_text",
           "settings": {
             "image": "shopify://shop_images/3d9179258f48caaa504f7f1f5c954c22-xlarge.jpg",
-            "subheading": "#1",
-            "title": "The Design",
-            "content": "<p>Each piece is designed with your needs at heart. All products are imagined and developed in our studio, where ideas often stem from the thoughtful feedback we receive throughout the year.</p>",
-            "link_text": "Learn more",
-            "link_url": "",
+            "subheading": "01",
+            "title": "The Trapezoid Tote",
+            "content": "<p>One bag. For the day that doesn’t go as planned. In Black and Espresso.</p>",
+            "link_text": "Shop now",
+            "link_url": "shopify://products/the-trapezoid-tote-black",
             "link_style": "link"
           }
         },
@@ -96,11 +96,11 @@
           "type": "image_with_text",
           "settings": {
             "image": "shopify://shop_images/F3DE08D1-4E4F-4DE3-BB38-29D819DB4C28.jpg",
-            "subheading": "#2",
-            "title": "Our commitments",
-            "content": "<p>From the very beginning, responsibility has been a core value — both towards you and the environment. From design to distribution, each step is approached with care to create pieces that are timeless, high quality, and fairly priced.</p>",
-            "link_text": "Learn more",
-            "link_url": "",
+            "subheading": "02",
+            "title": "The P.S. Pouch",
+            "content": "<p>Some things deserve a place of their own. Meet the P.S. Pouch, the detachable companion to every Trapezoid Tote.</p>",
+            "link_text": "Shop now",
+            "link_url": "shopify://products/the-trapezoid-tote-black",
             "link_style": "link"
           }
         }
