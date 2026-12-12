@@ -12,7 +12,7 @@
     "collection-banner": {
       "type": "collection-banner",
       "custom_css": [
-        "h1 {font-size: 14px;}"
+        "h1 {font-size: 13px;}"
       ],
       "settings": {
         "use_custom_vertical_padding": true,
