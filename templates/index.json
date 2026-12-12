@@ -141,7 +141,7 @@
             "image": "shopify://shop_images/Look3.1.jpg",
             "subheading": "01",
             "title": "The Trapezoid Tote",
-            "content": "<p>One bag. For the day that doesn’t go as planned. In Black and Espresso.</p>",
+            "content": "<p>For the day that doesn’t go as planned.</p><p>In Black and Espresso.</p>",
             "link_text": "Shop now",
             "link_url": "shopify://products/the-trapezoid-tote-brown",
             "link_style": "link"
@@ -153,7 +153,7 @@
             "image": "shopify://shop_images/F3DE08D1-4E4F-4DE3-BB38-29D819DB4C28.jpg",
             "subheading": "02",
             "title": "The P.S. Pouch",
-            "content": "<p>Some things deserve a place of their own. Meet the P.S. Pouch, the detachable companion to every Trapezoid Tote.</p>",
+            "content": "<p>Some things deserve a place of their own.</p><p>Meet the P.S. Pouch. &nbsp;The detachable companion to every Trapezoid Tote.</p>",
             "link_text": "Shop now",
             "link_url": "shopify://products/the-trapezoid-tote-brown",
             "link_style": "link"
@@ -175,10 +175,15 @@
     },
     "video": {
       "type": "video",
+      "custom_css": [
+        "video {position: static !important; inset: auto !important; transform: none !important; width: 100% !important; max-width: 360px !important; height: auto !important; object-fit: contain !important; margin: 0 auto !important; display: block !important;}",
+        ":has(> video) {position: relative !important; height: auto !important; min-height: 0 !important; padding: 0 !important; aspect-ratio: auto !important; display: flex !important; justify-content: center !important;}"
+      ],
       "settings": {
         "autoplay": true,
         "show_controls": false,
-        "video_size": "md",
+        "video_size": "auto",
+        "video": "shopify://files/videos/S5_V3_c4b89861-35f0-4f2e-b785-d7919e711f28.mp4",
         "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "text_color": "#201e1e"
       }
