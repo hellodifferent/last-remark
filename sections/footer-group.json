@@ -20,8 +20,8 @@
             "icon": "none",
             "icon_width": 24,
             "mobile_icon_width": 24,
-            "title": "Design in Australia",
-            "content": "<p>Short content about your store</p>"
+            "title": "On Design",
+            "content": "<p>Considered in Australia</p>"
           }
         },
         "icon-1": {
@@ -30,8 +30,8 @@
             "icon": "none",
             "icon_width": 24,
             "mobile_icon_width": 24,
-            "title": "Free delivery in AUSTRALIA",
-            "content": "<p>Short content about your store</p>"
+            "title": "On Organisation",
+            "content": "<p>A certain sense of order, at least on the inside</p>"
           }
         },
         "icon-4": {
@@ -40,8 +40,8 @@
             "icon": "none",
             "icon_width": 24,
             "mobile_icon_width": 24,
-            "title": "Secure payments",
-            "content": "<p>Short content about your store</p>"
+            "title": "On Arrival",
+            "content": "<p>Australian delivery on us</p>"
           }
         }
       },
@@ -78,10 +78,10 @@
             "image_width": 160,
             "link": "",
             "title": "",
-            "content": "<h6>A study of what we carry and why.</h6>",
+            "content": "",
             "enable_follow_on_shop": false,
             "show_social_links": true,
-            "social_padding_top": 30,
+            "social_padding_top": 8,
             "social_text_style": "paragraph",
             "social_case": "sentence"
           }
