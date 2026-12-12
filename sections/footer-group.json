@@ -60,7 +60,7 @@
         "mobile_padding_top": 32,
         "mobile_padding_bottom": 32,
         "color_scheme": "scheme-1",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "stack_on_mobile": false,
         "icon_color": "",
         "text_color": "",
