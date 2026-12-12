@@ -11,6 +11,9 @@
   "sections": {
     "collection-banner": {
       "type": "collection-banner",
+      "custom_css": [
+        "h1 {font-size: 14px;}"
+      ],
       "settings": {
         "use_custom_vertical_padding": true,
         "desktop_padding_top": 24,
