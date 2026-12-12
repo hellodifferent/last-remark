@@ -115,7 +115,7 @@
             "icon": "none",
             "title": "Product Details",
             "content": "<p>Lorem ipsum dolor sit amet consectetur adipiscing elit consectetur ducimus est in mollitia quo sunt amet nihil commodo qui non voluptas duis nobis eos in blanditiis nisi voluptatum laboris et incididunt sint cupidatat culpa quidem blanditiis quo accusamus optio culpa blanditiis nihil voluptas enim soluta pariatur sint illum non rerum.</p>",
-            "liquid": "",
+            "liquid": "{{ product.metafields.custom.product_details | metafield_tag }}",
             "page": ""
           }
         },
