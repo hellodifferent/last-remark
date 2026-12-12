@@ -123,7 +123,7 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "separate_section_with_border": true,
+        "separate_section_with_border": false,
         "desktop_padding_top": 84,
         "mobile_padding_top": 16,
         "show_social_media": false,
