@@ -119,6 +119,17 @@
             "page": ""
           }
         },
+        "accordion_q63ArV": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": true,
+            "icon": "none",
+            "title": "Dimensions",
+            "content": "",
+            "liquid": "{{ product.metafields.custom.dimensions | metafield_tag }}",
+            "page": ""
+          }
+        },
         "accordion_9Xp7LQ": {
           "type": "accordion",
           "settings": {
@@ -166,6 +177,7 @@
         "description",
         "accordion_NHcnfa",
         "accordion_cia69x",
+        "accordion_q63ArV",
         "accordion_9Xp7LQ",
         "accordion_w9XddQ",
         "complementary_products"
