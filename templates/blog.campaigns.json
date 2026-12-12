@@ -11,6 +11,9 @@
   "sections": {
     "main": {
       "type": "campaign-blog-posts",
+      "custom_css": [
+        "h1 {font-size: 13px;}"
+      ],
       "settings": {
         "color_scheme": "",
         "blog": "",
