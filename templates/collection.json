@@ -30,7 +30,7 @@
         "show_collection_description": false,
         "show_breadcrumb": false,
         "content_width": "xs",
-        "text_alignment": "center",
+        "text_alignment": "left",
         "overlay_color": "#201e1e",
         "overlay_opacity": 30
       }
