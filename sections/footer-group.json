@@ -107,8 +107,8 @@
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "title": "Newsletter",
-            "content": "<p>Sign up to our newsletter to receive exclusive offers.</p>",
+            "title": "CORRESPONDENCE&nbsp;",
+            "content": "<p>Occasional remarks. New collections, things of interest and notes from us to you.</p>",
             "email_placeholder": "Your email",
             "button_text": "Confirm",
             "button_text_color": ""
