@@ -24,8 +24,8 @@
         "heading_cTfJbB": {
           "type": "heading",
           "settings": {
-            "text": "From the desk of Last Remark.",
-            "heading_tag": "h4"
+            "text": "From the desk of Last Remark",
+            "heading_tag": "h5"
           }
         }
       },
@@ -36,7 +36,7 @@
       "settings": {
         "color_scheme": "",
         "image_size": "md",
-        "image": "shopify://shop_images/000121460037.png",
+        "image": "shopify://shop_images/000121460027.jpg",
         "allow_transparent_header": false,
         "reveal_on_scroll": true,
         "remove_vertical_spacing": true,
@@ -53,14 +53,14 @@
         "heading_GHpkUP": {
           "type": "heading",
           "settings": {
-            "text": "A study of what we carry and why.",
+            "text": "About Us",
             "heading_tag": "h4"
           }
         },
         "richtext_PCbg4U": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Last Remark is an Australian accessories brand interested in the relationship between the things we carry and the lives we lead. What we take with us. What we leave behind. The small, often personal systems that allow us to move from one part of the day to the next. There is a certain satisfaction in knowing exactly where something is.</p><p>We design with this in mind.</p>"
+            "content": "<p>Last Remark is an Australian accessories brand interested in the relationship between the things we carry and the lives we lead.</p><p>What we take with us. What we leave behind.&nbsp;</p><p>The small, often personal systems that allow us to move from one part of the day to the next.&nbsp;</p><p>There is a certain satisfaction in knowing exactly where something is.</p>"
           }
         }
       },
