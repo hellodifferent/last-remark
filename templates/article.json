@@ -11,9 +11,12 @@
   "sections": {
     "main": {
       "type": "main-campaign-article",
+      "custom_css": [
+        "h1, h2 {font-size: 13px !important; text-align: left !important; margin-left: 0 !important;}"
+      ],
       "settings": {
         "color_scheme": "",
-        "heading_style": "h2",
+        "heading_style": "h3",
         "show_excerpt": false,
         "show_body": true,
         "center_body": true,
