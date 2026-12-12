@@ -60,7 +60,7 @@
         "richtext_PCbg4U": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Last Remark is an Australian accessories brand interested in the relationship between the things we carry and the lives we lead.</p><p>What we take with us. What we leave behind.&nbsp;</p><p>There is a certain satisfaction in knowing exactly where something is.</p>"
+            "content": "<p>Last Remark is an Australian accessories brand interested in the relationship between the things we carry and the lives we lead. &nbsp;What we take with us. What we leave behind.&nbsp;</p><p>There is a certain satisfaction in knowing exactly where something is.</p>"
           }
         }
       },
