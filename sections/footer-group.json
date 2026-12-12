@@ -81,7 +81,7 @@
             "content": "",
             "enable_follow_on_shop": false,
             "show_social_links": true,
-            "social_padding_top": 8,
+            "social_padding_top": 60,
             "social_text_style": "paragraph",
             "social_case": "sentence"
           }
