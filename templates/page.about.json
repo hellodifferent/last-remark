@@ -141,7 +141,7 @@
             "style": "solid",
             "text": "Last Remark:  Pack Accordingly",
             "url": "shopify://products/the-trapezoid-tote-black",
-            "background": "",
+            "background": "#000000",
             "text_color": ""
           }
         }
