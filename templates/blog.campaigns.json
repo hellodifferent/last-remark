@@ -16,7 +16,7 @@
         "blog": "",
         "title": "",
         "page_heading": true,
-        "heading_style": "h3",
+        "heading_style": "h4",
         "posts_per_page": 8,
         "show_excerpt": true,
         "image_ratio": "3 / 4",
