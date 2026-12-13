@@ -100,7 +100,7 @@
         "autoplay": false,
         "show_controls": true,
         "video_size": "md",
-        "video": "shopify://files/videos/S2_V1_4a33b572-6a62-453e-beb5-3f81c394ed73.mp4",
+        "video": "shopify://files/videos/S1_V3_56a4faab-abe8-4100-a83c-4cf989f16816.mp4",
         "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "text_color": "#000000"
       }
@@ -142,7 +142,7 @@
         "autoplay": false,
         "show_controls": true,
         "video_size": "md",
-        "video": "shopify://files/videos/S2_V1_4a33b572-6a62-453e-beb5-3f81c394ed73.mp4",
+        "video": "shopify://files/videos/S3_V3_0ddf8db1-5577-4389-8502-83e1a02bc67a.mp4",
         "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "text_color": "#000000"
       }
@@ -184,7 +184,7 @@
         "autoplay": false,
         "show_controls": true,
         "video_size": "md",
-        "video": "shopify://files/videos/S2_V1_4a33b572-6a62-453e-beb5-3f81c394ed73.mp4",
+        "video": "shopify://files/videos/S5_V3_ed4644fe-f8d4-4220-aa37-6f85a35ad38a.mp4",
         "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "text_color": "#000000"
       }
@@ -226,7 +226,7 @@
         "autoplay": false,
         "show_controls": true,
         "video_size": "md",
-        "video": "shopify://files/videos/S2_V1_4a33b572-6a62-453e-beb5-3f81c394ed73.mp4",
+        "video": "shopify://files/videos/S4_V3_d59a4dd4-f980-4b8c-a576-34a78d056588.mp4",
         "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "text_color": "#000000"
       }
@@ -268,7 +268,7 @@
         "autoplay": false,
         "show_controls": true,
         "video_size": "md",
-        "video": "shopify://files/videos/S2_V1_4a33b572-6a62-453e-beb5-3f81c394ed73.mp4",
+        "video": "shopify://files/videos/S6_V2_387d406c-6c8d-44f2-9ab1-6b30b9587742.mp4",
         "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "text_color": "#000000"
       }
@@ -440,7 +440,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/S02-26589-Last_Remark-0254.jpg",
+            "image": "shopify://shop_images/S01-26589-Last_Remark-0136.jpg",
             "column_count": "8",
             "row_count": 2,
             "add_padding": false,
@@ -459,7 +459,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/E9462382-0243-4ED0-B376-E2F523F1D558.jpg",
+            "image": "shopify://shop_images/S01-26589-Last_Remark-0132.jpg",
             "column_count": "4",
             "row_count": 1,
             "add_padding": false,
@@ -478,7 +478,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/S02-26589-Last_Remark-0240.jpg",
+            "image": "shopify://shop_images/9A5492AC-45C7-435B-9C83-C5A6DA9B7F86.jpg",
             "column_count": "4",
             "row_count": 1,
             "add_padding": false,
@@ -520,7 +520,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/S02-26589-Last_Remark-0254.jpg",
+            "image": "shopify://shop_images/S03-26589-Last_Remark-0292.jpg",
             "column_count": "8",
             "row_count": 2,
             "add_padding": false,
@@ -539,7 +539,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/E9462382-0243-4ED0-B376-E2F523F1D558.jpg",
+            "image": "shopify://shop_images/S03-26589-Last_Remark-0325.jpg",
             "column_count": "4",
             "row_count": 1,
             "add_padding": false,
@@ -558,7 +558,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/S02-26589-Last_Remark-0240.jpg",
+            "image": "shopify://shop_images/S03-26589-Last_Remark-0317.jpg",
             "column_count": "4",
             "row_count": 1,
             "add_padding": false,
