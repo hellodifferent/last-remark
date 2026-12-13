@@ -360,7 +360,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/S02-26589-Last_Remark-0254.jpg",
+            "image": "shopify://shop_images/S05-26589-Last_Remark-0384.jpg",
             "column_count": "8",
             "row_count": 2,
             "add_padding": false,
@@ -379,7 +379,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/E9462382-0243-4ED0-B376-E2F523F1D558.jpg",
+            "image": "shopify://shop_images/S05-26589-Last_Remark-0396.jpg",
             "column_count": "4",
             "row_count": 1,
             "add_padding": false,
@@ -398,7 +398,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/S02-26589-Last_Remark-0240.jpg",
+            "image": "shopify://shop_images/S02-26590-Last_Remark-0160.jpg",
             "column_count": "4",
             "row_count": 1,
             "add_padding": false,
@@ -600,7 +600,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/S02-26589-Last_Remark-0254.jpg",
+            "image": "shopify://shop_images/S04-26589-Last_Remark-0365.jpg",
             "column_count": "8",
             "row_count": 2,
             "add_padding": false,
@@ -619,7 +619,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/E9462382-0243-4ED0-B376-E2F523F1D558.jpg",
+            "image": "shopify://shop_images/S01-26590-Last_Remark-0058.jpg",
             "column_count": "4",
             "row_count": 1,
             "add_padding": false,
@@ -638,7 +638,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/S02-26589-Last_Remark-0240.jpg",
+            "image": "shopify://shop_images/S04-26589-Last_Remark-0337.jpg",
             "column_count": "4",
             "row_count": 1,
             "add_padding": false,
@@ -680,7 +680,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/S02-26589-Last_Remark-0254.jpg",
+            "image": "shopify://shop_images/S06-26589-Last_Remark-0421.jpg",
             "column_count": "8",
             "row_count": 2,
             "add_padding": false,
@@ -699,7 +699,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/E9462382-0243-4ED0-B376-E2F523F1D558.jpg",
+            "image": "shopify://shop_images/S06-26589-Last_Remark-0404.jpg",
             "column_count": "4",
             "row_count": 1,
             "add_padding": false,
@@ -718,7 +718,7 @@
           "type": "image",
           "settings": {
             "color_scheme": "",
-            "image": "shopify://shop_images/S02-26589-Last_Remark-0240.jpg",
+            "image": "shopify://shop_images/S06-26589-Last_Remark-0409.jpg",
             "column_count": "4",
             "row_count": 1,
             "add_padding": false,
@@ -759,6 +759,7 @@
         "look_eXgXGd": {
           "type": "look",
           "settings": {
+            "image": "shopify://shop_images/S02-26590-Last_Remark-0160.jpg",
             "hot_spots_background": "#ffffff",
             "product_1": "",
             "product_1_horizontal_position": 35,
@@ -777,6 +778,7 @@
         "look_RJDirT": {
           "type": "look",
           "settings": {
+            "image": "shopify://shop_images/S01-26590-Last_Remark-0032.jpg",
             "hot_spots_background": "#ffffff",
             "product_1": "",
             "product_1_horizontal_position": 30,
@@ -1006,16 +1008,16 @@
   "order": [
     "main",
     "video_BktyjD",
-    "video_rwDq93",
-    "video_nnbRn3",
-    "video_4gh6fH",
-    "video_wmPME6",
-    "video_EjWKCw",
     "media_grid_awbkUf",
-    "media_grid_GKBJPW",
+    "video_rwDq93",
     "media_grid_eBfYhT",
+    "video_nnbRn3",
     "media_grid_MDEhpM",
+    "video_4gh6fH",
+    "media_grid_GKBJPW",
+    "video_wmPME6",
     "media_grid_cV9HdK",
+    "video_EjWKCw",
     "media_grid_8pMdRc",
     "shop_the_look_c3HRiY",
     "multiple_media_with_text_TaxAg7",
