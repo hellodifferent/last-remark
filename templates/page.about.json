@@ -24,7 +24,7 @@
         "heading_cTfJbB": {
           "type": "heading",
           "settings": {
-            "text": "From the desk of Last Remark",
+            "text": "",
             "heading_tag": "h5"
           }
         }
@@ -53,14 +53,14 @@
         "heading_GHpkUP": {
           "type": "heading",
           "settings": {
-            "text": "About Us",
+            "text": "From the desk of last remark",
             "heading_tag": "h4"
           }
         },
         "richtext_PCbg4U": {
           "type": "richtext",
           "settings": {
-            "content": "<p>Last Remark is an Australian accessories brand interested in the relationship between the things we carry and the lives we lead. &nbsp;What we take with us. What we leave behind.&nbsp;</p><p>There is a certain satisfaction in knowing exactly where something is.</p>"
+            "content": "<p>About us.</p><p>Last Remark is an Australian accessories brand interested in the relationship between the things we carry and the lives we lead. &nbsp;What we take with us. What we leave behind.&nbsp;</p><p>There is a certain satisfaction in knowing exactly where something is.</p>"
           }
         }
       },
@@ -95,7 +95,7 @@
         "image-with-text-2": {
           "type": "image_with_text",
           "settings": {
-            "image": "shopify://shop_images/F3DE08D1-4E4F-4DE3-BB38-29D819DB4C28.jpg",
+            "image": "shopify://shop_images/Look3.13_1cf73e62-9f2e-4920-8f12-b4cb505d2a35.jpg",
             "subheading": "02",
             "title": "The P.S. Pouch",
             "content": "<p>Some things deserve a place of their own.</p><p>Meet the P.S. Pouch, the detachable companion to every Trapezoid Tote.</p>",
