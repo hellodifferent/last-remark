@@ -227,6 +227,7 @@
         "heading_XEHrbd",
         "richtext_aXfRqH"
       ],
+      "disabled": true,
       "name": "t:sections.image_with_text.presets.image_with_text.name",
       "settings": {
         "color_scheme": "",
