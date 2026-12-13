@@ -49,6 +49,10 @@
         "subheading_hCkyCG",
         "heading_7xaPxE"
       ],
+      "custom_css": [
+        "video {position: static !important; inset: auto !important; transform: none !important; width: 340px !important; max-width: 100% !important; height: auto !important; object-fit: contain !important; margin: 0 !important; display: block !important;}",
+        ":has(> video) {position: relative !important; height: auto !important; min-height: 0 !important; padding: 0 !important; aspect-ratio: auto !important; display: flex !important; justify-content: flex-start !important;}"
+      ],
       "name": "t:sections.video.presets.video.name",
       "settings": {
         "autoplay": false,
