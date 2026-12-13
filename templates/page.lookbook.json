@@ -63,6 +63,216 @@
         "text_color": "#000000"
       }
     },
+    "video_rwDq93": {
+      "type": "video",
+      "blocks": {
+        "subheading_KCKHjU": {
+          "type": "subheading",
+          "settings": {
+            "text": "black"
+          }
+        },
+        "subheading_BzrthN": {
+          "type": "subheading",
+          "settings": {
+            "text": "Look 01"
+          }
+        },
+        "heading_6PUwMy": {
+          "type": "heading",
+          "settings": {
+            "text": "Office, then somewhere less sensible.",
+            "heading_tag": "h4"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_KCKHjU",
+        "subheading_BzrthN",
+        "heading_6PUwMy"
+      ],
+      "custom_css": [
+        "video {position: static !important; inset: auto !important; transform: none !important; width: 340px !important; max-width: 100% !important; height: auto !important; object-fit: contain !important; margin: 0 !important; display: block !important;}",
+        ":has(> video) {position: relative !important; height: auto !important; min-height: 0 !important; padding: 0 !important; aspect-ratio: auto !important; display: flex !important; justify-content: flex-start !important;}"
+      ],
+      "name": "t:sections.video.presets.video.name",
+      "settings": {
+        "autoplay": false,
+        "show_controls": true,
+        "video_size": "md",
+        "video": "shopify://files/videos/S2_V1_4a33b572-6a62-453e-beb5-3f81c394ed73.mp4",
+        "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "text_color": "#000000"
+      }
+    },
+    "video_nnbRn3": {
+      "type": "video",
+      "blocks": {
+        "subheading_6PwkEr": {
+          "type": "subheading",
+          "settings": {
+            "text": "black"
+          }
+        },
+        "subheading_FyRhDX": {
+          "type": "subheading",
+          "settings": {
+            "text": "Look 01"
+          }
+        },
+        "heading_4a8exq": {
+          "type": "heading",
+          "settings": {
+            "text": "Office, then somewhere less sensible.",
+            "heading_tag": "h4"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_6PwkEr",
+        "subheading_FyRhDX",
+        "heading_4a8exq"
+      ],
+      "custom_css": [
+        "video {position: static !important; inset: auto !important; transform: none !important; width: 340px !important; max-width: 100% !important; height: auto !important; object-fit: contain !important; margin: 0 !important; display: block !important;}",
+        ":has(> video) {position: relative !important; height: auto !important; min-height: 0 !important; padding: 0 !important; aspect-ratio: auto !important; display: flex !important; justify-content: flex-start !important;}"
+      ],
+      "name": "t:sections.video.presets.video.name",
+      "settings": {
+        "autoplay": false,
+        "show_controls": true,
+        "video_size": "md",
+        "video": "shopify://files/videos/S2_V1_4a33b572-6a62-453e-beb5-3f81c394ed73.mp4",
+        "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "text_color": "#000000"
+      }
+    },
+    "video_wmPME6": {
+      "type": "video",
+      "blocks": {
+        "subheading_cQDpFV": {
+          "type": "subheading",
+          "settings": {
+            "text": "black"
+          }
+        },
+        "subheading_Par4ga": {
+          "type": "subheading",
+          "settings": {
+            "text": "Look 01"
+          }
+        },
+        "heading_9M6A4Q": {
+          "type": "heading",
+          "settings": {
+            "text": "Office, then somewhere less sensible.",
+            "heading_tag": "h4"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_cQDpFV",
+        "subheading_Par4ga",
+        "heading_9M6A4Q"
+      ],
+      "custom_css": [
+        "video {position: static !important; inset: auto !important; transform: none !important; width: 340px !important; max-width: 100% !important; height: auto !important; object-fit: contain !important; margin: 0 !important; display: block !important;}",
+        ":has(> video) {position: relative !important; height: auto !important; min-height: 0 !important; padding: 0 !important; aspect-ratio: auto !important; display: flex !important; justify-content: flex-start !important;}"
+      ],
+      "name": "t:sections.video.presets.video.name",
+      "settings": {
+        "autoplay": false,
+        "show_controls": true,
+        "video_size": "md",
+        "video": "shopify://files/videos/S2_V1_4a33b572-6a62-453e-beb5-3f81c394ed73.mp4",
+        "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "text_color": "#000000"
+      }
+    },
+    "video_4gh6fH": {
+      "type": "video",
+      "blocks": {
+        "subheading_ai4n4w": {
+          "type": "subheading",
+          "settings": {
+            "text": "black"
+          }
+        },
+        "subheading_KCdzLy": {
+          "type": "subheading",
+          "settings": {
+            "text": "Look 01"
+          }
+        },
+        "heading_E6hGGa": {
+          "type": "heading",
+          "settings": {
+            "text": "Office, then somewhere less sensible.",
+            "heading_tag": "h4"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_ai4n4w",
+        "subheading_KCdzLy",
+        "heading_E6hGGa"
+      ],
+      "custom_css": [
+        "video {position: static !important; inset: auto !important; transform: none !important; width: 340px !important; max-width: 100% !important; height: auto !important; object-fit: contain !important; margin: 0 !important; display: block !important;}",
+        ":has(> video) {position: relative !important; height: auto !important; min-height: 0 !important; padding: 0 !important; aspect-ratio: auto !important; display: flex !important; justify-content: flex-start !important;}"
+      ],
+      "name": "t:sections.video.presets.video.name",
+      "settings": {
+        "autoplay": false,
+        "show_controls": true,
+        "video_size": "md",
+        "video": "shopify://files/videos/S2_V1_4a33b572-6a62-453e-beb5-3f81c394ed73.mp4",
+        "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "text_color": "#000000"
+      }
+    },
+    "video_EjWKCw": {
+      "type": "video",
+      "blocks": {
+        "subheading_FDR3Nn": {
+          "type": "subheading",
+          "settings": {
+            "text": "black"
+          }
+        },
+        "subheading_kygAhN": {
+          "type": "subheading",
+          "settings": {
+            "text": "Look 01"
+          }
+        },
+        "heading_fTznnE": {
+          "type": "heading",
+          "settings": {
+            "text": "Office, then somewhere less sensible.",
+            "heading_tag": "h4"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_FDR3Nn",
+        "subheading_kygAhN",
+        "heading_fTznnE"
+      ],
+      "custom_css": [
+        "video {position: static !important; inset: auto !important; transform: none !important; width: 340px !important; max-width: 100% !important; height: auto !important; object-fit: contain !important; margin: 0 !important; display: block !important;}",
+        ":has(> video) {position: relative !important; height: auto !important; min-height: 0 !important; padding: 0 !important; aspect-ratio: auto !important; display: flex !important; justify-content: flex-start !important;}"
+      ],
+      "name": "t:sections.video.presets.video.name",
+      "settings": {
+        "autoplay": false,
+        "show_controls": true,
+        "video_size": "md",
+        "video": "shopify://files/videos/S2_V1_4a33b572-6a62-453e-beb5-3f81c394ed73.mp4",
+        "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "text_color": "#000000"
+      }
+    },
     "media_grid_awbkUf": {
       "type": "media-grid",
       "blocks": {
@@ -128,6 +338,406 @@
         "image_gqjQaE",
         "image_ny6ryq",
         "image_TdXVFn"
+      ],
+      "name": "t:sections.media_grid.presets.media_grid.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "",
+        "heading_style": "h5",
+        "content": ""
+      }
+    },
+    "media_grid_GKBJPW": {
+      "type": "media-grid",
+      "blocks": {
+        "image_8CcBX7": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/S02-26589-Last_Remark-0254.jpg",
+            "column_count": "8",
+            "row_count": 2,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        },
+        "image_LpMr6m": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/E9462382-0243-4ED0-B376-E2F523F1D558.jpg",
+            "column_count": "4",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        },
+        "image_fanWcz": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/S02-26589-Last_Remark-0240.jpg",
+            "column_count": "4",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_8CcBX7",
+        "image_LpMr6m",
+        "image_fanWcz"
+      ],
+      "name": "t:sections.media_grid.presets.media_grid.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "",
+        "heading_style": "h5",
+        "content": ""
+      }
+    },
+    "media_grid_eBfYhT": {
+      "type": "media-grid",
+      "blocks": {
+        "image_qCb9mf": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/S02-26589-Last_Remark-0254.jpg",
+            "column_count": "8",
+            "row_count": 2,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        },
+        "image_TpVUid": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/E9462382-0243-4ED0-B376-E2F523F1D558.jpg",
+            "column_count": "4",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        },
+        "image_gYAnTn": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/S02-26589-Last_Remark-0240.jpg",
+            "column_count": "4",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_qCb9mf",
+        "image_TpVUid",
+        "image_gYAnTn"
+      ],
+      "name": "t:sections.media_grid.presets.media_grid.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "",
+        "heading_style": "h5",
+        "content": ""
+      }
+    },
+    "media_grid_MDEhpM": {
+      "type": "media-grid",
+      "blocks": {
+        "image_h8gy6p": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/S02-26589-Last_Remark-0254.jpg",
+            "column_count": "8",
+            "row_count": 2,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        },
+        "image_bAF3Wp": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/E9462382-0243-4ED0-B376-E2F523F1D558.jpg",
+            "column_count": "4",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        },
+        "image_wXMB4g": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/S02-26589-Last_Remark-0240.jpg",
+            "column_count": "4",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_h8gy6p",
+        "image_bAF3Wp",
+        "image_wXMB4g"
+      ],
+      "name": "t:sections.media_grid.presets.media_grid.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "",
+        "heading_style": "h5",
+        "content": ""
+      }
+    },
+    "media_grid_cV9HdK": {
+      "type": "media-grid",
+      "blocks": {
+        "image_CWTMdn": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/S02-26589-Last_Remark-0254.jpg",
+            "column_count": "8",
+            "row_count": 2,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        },
+        "image_t4Bgkj": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/E9462382-0243-4ED0-B376-E2F523F1D558.jpg",
+            "column_count": "4",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        },
+        "image_r8Gqb8": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/S02-26589-Last_Remark-0240.jpg",
+            "column_count": "4",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_CWTMdn",
+        "image_t4Bgkj",
+        "image_r8Gqb8"
+      ],
+      "name": "t:sections.media_grid.presets.media_grid.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "desktop_row_height": 290,
+        "mobile_row_height": 180,
+        "section_width": "lg",
+        "spacing": "md",
+        "subheading": "",
+        "title": "",
+        "heading_style": "h5",
+        "content": ""
+      }
+    },
+    "media_grid_8pMdRc": {
+      "type": "media-grid",
+      "blocks": {
+        "image_HdqM8K": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/S02-26589-Last_Remark-0254.jpg",
+            "column_count": "8",
+            "row_count": 2,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        },
+        "image_wDpzaF": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/E9462382-0243-4ED0-B376-E2F523F1D558.jpg",
+            "column_count": "4",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        },
+        "image_NWjTeq": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "",
+            "image": "shopify://shop_images/S02-26589-Last_Remark-0240.jpg",
+            "column_count": "4",
+            "row_count": 1,
+            "add_padding": false,
+            "title": "",
+            "heading_tag": "h4",
+            "content": "",
+            "link_text": "",
+            "link_url": "",
+            "link_style": "link",
+            "text_position": "place-self-center text-center",
+            "overlay_color": "#201e1e",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_HdqM8K",
+        "image_wDpzaF",
+        "image_NWjTeq"
       ],
       "name": "t:sections.media_grid.presets.media_grid.name",
       "settings": {
@@ -218,6 +828,7 @@
         "image_xzBffk",
         "image_bRQUPB"
       ],
+      "disabled": true,
       "name": "t:sections.multiple_media_with_text.presets.multiple_media_with_text.name",
       "settings": {
         "color_scheme": "",
@@ -395,7 +1006,17 @@
   "order": [
     "main",
     "video_BktyjD",
+    "video_rwDq93",
+    "video_nnbRn3",
+    "video_wmPME6",
+    "video_4gh6fH",
+    "video_EjWKCw",
     "media_grid_awbkUf",
+    "media_grid_GKBJPW",
+    "media_grid_eBfYhT",
+    "media_grid_MDEhpM",
+    "media_grid_cV9HdK",
+    "media_grid_8pMdRc",
     "shop_the_look_c3HRiY",
     "multiple_media_with_text_TaxAg7",
     "image_with_text_overlay_HWfkne",
