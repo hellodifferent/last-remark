@@ -12,12 +12,13 @@
     "main": {
       "type": "main-page",
       "custom_css": [
-        "h1 {font-size: 13px; text-align: left !important; margin-left: 0 !important;}"
+        "h1 {font-size: 13px; text-align: left !important; margin-left: 0 !important;}",
+        ":has(> h1) {text-align: left !important; justify-content: flex-start !important; align-items: flex-start !important; margin-left: 0 !important;}"
       ],
       "settings": {
         "color_scheme": "",
         "show_title": true,
-        "page_width": "xs"
+        "page_width": "full"
       }
     },
     "shop_the_look_c3HRiY": {
