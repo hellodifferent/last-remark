@@ -8793,3 +8793,21 @@ ul {
     justify-content: center;
   }
 }
+
+@media screen and (min-width: 1000px) {
+  :root {
+    --text-h3: max(0.75rem, clamp(1.125rem, 1.0335365853658536rem + 0.3902439024390244vw, 1.2375rem) * var(--text-heading-size-factor));
+  }
+}
+
+@media screen and (max-width: 699px) {
+  .text-with-icons--stacked > .text-with-icons__item {
+    flex-basis: 100%;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.footer__copyright {
+  text-transform: none;
+}
