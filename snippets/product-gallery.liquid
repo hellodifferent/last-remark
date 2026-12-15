@@ -176,18 +176,15 @@
                 endif
               -%}
 
-              {%- comment -%}
-                NOTE: for the product gallery, the autoplay does not work in a similar way. It is always false at the product level,
-                and the product-gallery component itself will autoplay (if needed)
-              {%- endcomment -%}
-              {%- if desktop_layout == 'grid' and media.media_type == 'video' -%}
-                {%- render 'editorial-gallery-video', media: media, sizes: sizes, preload: preload, muted: enable_media_autoplay, loop: enable_video_looping, group: 'product' -%}
+              {%- if desktop_layout contains 'grid' and media.media_type == 'video' -%}
+                {%- render 'editorial-gallery-video', media: media, sizes: sizes, preload: preload, muted: enable_media_autoplay, autoplay: enable_media_autoplay, controls: false, loop: enable_video_looping, group: 'product' -%}
               {%- else -%}
               {%- render 'media',
                 media: media,
                 sizes: sizes,
                 preload: preload,
-                controls: true,
+                controls: false,
+                autoplay: enable_media_autoplay,
                 playsinline: true,
                 muted: enable_media_autoplay,
                 loop: enable_video_looping,

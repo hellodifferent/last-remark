@@ -61,7 +61,7 @@ if (!customElements.get('editorial-gallery-video')) {
     }
     sync() {
       if (!this.video) return;
-      const shouldPlay = this.desktop.matches && this.visible && !document.hidden && !this.userPaused && (!this.reducedMotion.matches || this.manualPlay);
+      const shouldPlay = this.desktop.matches && this.visible && !document.hidden && !this.userPaused && ((this.hasAttribute('autoplay') && !this.reducedMotion.matches) || this.manualPlay);
       if (shouldPlay) {
         this.video.muted = true;
         this.video.play().catch(() => this.updateButton());

@@ -4,17 +4,25 @@
   @param {string} [sizes] - poster image sizes
   @param {boolean} [preload] - preload the poster and metadata
   @param {boolean} [muted] - mute mobile video playback
+  @param {boolean} [autoplay] - follow product autoplay on desktop and mobile when provided
+  @param {boolean} [controls] - show native mobile controls (defaults to true)
   @param {boolean} [loop] - loop video playback
   @param {string} [group] - mobile playback group
 {%- enddoc -%}
 
-<editorial-gallery-video>
+{%- liquid
+  assign desktop_autoplay = autoplay | default: true, allow_false: true
+  assign mobile_autoplay = autoplay | default: false, allow_false: true
+  assign mobile_controls = controls | default: true, allow_false: true
+-%}
+<editorial-gallery-video{% if desktop_autoplay %} autoplay{% endif %}>
   <div class="editorial-gallery-video__mobile">
     {%- render 'media',
       media: media,
       sizes: sizes,
       preload: preload,
-      controls: true,
+      controls: mobile_controls,
+      autoplay: mobile_autoplay,
       playsinline: true,
       muted: muted,
       loop: loop,
