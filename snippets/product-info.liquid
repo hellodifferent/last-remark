@@ -402,6 +402,10 @@
                 payment_button_text_color: block.settings.payment_button_text_color
             -%}
 
+            {%- if context == 'main_product' and block.settings.delivery_note != blank -%}
+              <p class="product-delivery-note heading text-sm text-center">{{ block.settings.delivery_note | escape }}</p>
+            {%- endif -%}
+
           {%- when 'pickup_availability' -%}
             {%- if product != blank -%}
               {%- render 'pickup-availability', product_variant: product.selected_or_first_available_variant -%}

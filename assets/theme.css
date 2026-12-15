@@ -8811,3 +8811,8 @@ ul {
 .footer__copyright {
   text-transform: none;
 }
+
+.product-delivery-note {
+  margin-block-start: .75rem;
+  text-transform: none;
+}
