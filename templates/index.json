@@ -15,7 +15,7 @@
         "slide-1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/000121460017.jpg",
+            "image": "shopify://shop_images/Look3.7.jpg",
             "subheading": "",
             "title": "COLLECTION 01",
             "heading_style": "h3",
@@ -163,8 +163,8 @@
       "name": "t:sections.image_with_text.presets.image_with_text.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
-        "image": "shopify://shop_images/Look3.1_88c57c77-fc66-41b2-b385-c8cea16a1cea.jpg",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/000121460012.jpg",
         "reveal_on_scroll": true,
         "image_position": "start",
         "content_width": "sm",
@@ -202,8 +202,8 @@
       "name": "t:sections.image_with_text.presets.image_with_text.name",
       "settings": {
         "color_scheme": "",
-        "separate_section_with_border": true,
-        "image": "shopify://shop_images/Look3.12_3a2cddb3-a71c-441f-adbe-27c6e4ff3831.jpg",
+        "separate_section_with_border": false,
+        "image": "shopify://shop_images/000121460022_0150dc57-a2a5-43f3-84c6-726adc505963.jpg",
         "reveal_on_scroll": true,
         "image_position": "end",
         "content_width": "sm",
