@@ -210,48 +210,6 @@
         "remove_vertical_spacing": false
       }
     },
-    "images-with-text-scroll": {
-      "type": "images-with-text-scroll",
-      "blocks": {
-        "image-with-text-1": {
-          "type": "image_with_text",
-          "settings": {
-            "image": "shopify://shop_images/Look3.1.jpg",
-            "subheading": "01",
-            "title": "The Trapezoid Tote",
-            "content": "<p>Everything has a place. &nbsp;Life rarely does.</p><p>In Black and Espresso.</p>",
-            "link_text": "Shop now",
-            "link_url": "shopify://products/the-trapezoid-tote-brown",
-            "link_style": "link"
-          }
-        },
-        "image-with-text-2": {
-          "type": "image_with_text",
-          "settings": {
-            "image": "shopify://shop_images/Look3.12.jpg",
-            "subheading": "02",
-            "title": "The P.S. Pouch",
-            "content": "<p>Some things deserve a place of their own.</p><p>Meet the P.S. Pouch. &nbsp;The detachable companion to every Trapezoid Tote.</p>",
-            "link_text": "Shop now",
-            "link_url": "shopify://products/the-trapezoid-tote-brown",
-            "link_style": "link"
-          }
-        }
-      },
-      "block_order": [
-        "image-with-text-1",
-        "image-with-text-2"
-      ],
-      "disabled": true,
-      "settings": {
-        "color_scheme": "scheme-1",
-        "image_position": "start",
-        "text_alignment": "center",
-        "heading_tag": "h3",
-        "overlay_color": "#ffffff",
-        "overlay_opacity": 0
-      }
-    },
     "video": {
       "type": "video",
       "disabled": true,
@@ -327,6 +285,83 @@
         "overlay_color": "#201e1e",
         "overlay_opacity": 30
       }
+    },
+    "images-with-text-scroll": {
+      "type": "images-with-text-scroll",
+      "blocks": {
+        "image-with-text-1": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/Look3.1.jpg",
+            "subheading": "01",
+            "title": "The Trapezoid Tote",
+            "content": "<p>Everything has a place. &nbsp;Life rarely does.</p><p>In Black and Espresso.</p>",
+            "link_text": "Shop now",
+            "link_url": "shopify://products/the-trapezoid-tote-brown",
+            "link_style": "link"
+          }
+        },
+        "image-with-text-2": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/Look3.12.jpg",
+            "subheading": "02",
+            "title": "The P.S. Pouch",
+            "content": "<p>Some things deserve a place of their own.</p><p>Meet the P.S. Pouch. &nbsp;The detachable companion to every Trapezoid Tote.</p>",
+            "link_text": "Shop now",
+            "link_url": "shopify://products/the-trapezoid-tote-brown",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "image-with-text-1",
+        "image-with-text-2"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image_position": "start",
+        "text_alignment": "center",
+        "heading_tag": "h3",
+        "overlay_color": "#ffffff",
+        "overlay_opacity": 0
+      }
+    },
+    "image_with_text_overlay_GyHHDf": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_7Y7eQ8": {
+          "type": "heading",
+          "settings": {
+            "text": "romanticise the reality",
+            "heading_tag": "h4"
+          }
+        },
+        "richtext_kNRkRF": {
+          "type": "richtext",
+          "settings": {
+            "content": "<h6>And take it with you</h6>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_7Y7eQ8",
+        "richtext_kNRkRF"
+      ],
+      "name": "t:sections.image_with_text_overlay.presets.image_with_text_overlay.name",
+      "settings": {
+        "color_scheme": "",
+        "image_size": "auto",
+        "image": "shopify://shop_images/Look3.13_1407e4d0-42c8-4681-bbdc-76f3dc2c78c9.jpg",
+        "allow_transparent_header": false,
+        "reveal_on_scroll": true,
+        "remove_vertical_spacing": true,
+        "content_width": "md",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "overlay_color": "#201e1e",
+        "overlay_opacity": 30
+      }
     }
   },
   "order": [
@@ -335,9 +370,10 @@
     "featured-collections-1",
     "image_with_text_pmNzyN",
     "image_with_text_pMtKmB",
-    "images-with-text-scroll",
     "video",
     "countdown",
-    "image_with_text_overlay_dkJxaT"
+    "image_with_text_overlay_dkJxaT",
+    "images-with-text-scroll",
+    "image_with_text_overlay_GyHHDf"
   ]
 }
