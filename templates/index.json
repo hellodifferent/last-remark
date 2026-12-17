@@ -18,7 +18,7 @@
             "image": "shopify://shop_images/000121460017.jpg",
             "subheading": "",
             "title": "COLLECTION 01",
-            "heading_style": "h3",
+            "heading_style": "h4",
             "mobile_text_position": "place-self-end-center text-center",
             "desktop_text_position": "sm:place-self-end-start sm:text-start",
             "content_max_width": 780,
