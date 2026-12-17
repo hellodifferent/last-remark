@@ -253,6 +253,7 @@
     },
     "video": {
       "type": "video",
+      "disabled": true,
       "custom_css": [
         "video {position: static !important; inset: auto !important; transform: none !important; width: 100% !important; max-width: 360px !important; height: auto !important; object-fit: contain !important; margin: 0 auto !important; display: block !important;}",
         ":has(> video) {position: relative !important; height: auto !important; min-height: 0 !important; padding: 0 !important; aspect-ratio: auto !important; display: flex !important; justify-content: center !important;}"
