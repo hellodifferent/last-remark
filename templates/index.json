@@ -242,6 +242,7 @@
         "image-with-text-1",
         "image-with-text-2"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "image_position": "start",
@@ -290,6 +291,42 @@
         "overlay_color": "#201e1e",
         "overlay_opacity": 30
       }
+    },
+    "image_with_text_overlay_dkJxaT": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_VmppQj": {
+          "type": "heading",
+          "settings": {
+            "text": "",
+            "heading_tag": "h4"
+          }
+        },
+        "richtext_wGq88U": {
+          "type": "richtext",
+          "settings": {
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_VmppQj",
+        "richtext_wGq88U"
+      ],
+      "name": "t:sections.image_with_text_overlay.presets.image_with_text_overlay.name",
+      "settings": {
+        "color_scheme": "",
+        "image_size": "auto",
+        "image": "shopify://shop_images/000121460027_bd12e67c-1dc4-49fc-9e07-b1c3ed91f7c9.jpg",
+        "allow_transparent_header": false,
+        "reveal_on_scroll": true,
+        "remove_vertical_spacing": true,
+        "content_width": "md",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "overlay_color": "#201e1e",
+        "overlay_opacity": 30
+      }
     }
   },
   "order": [
@@ -300,6 +337,7 @@
     "image_with_text_pMtKmB",
     "images-with-text-scroll",
     "video",
-    "countdown"
+    "countdown",
+    "image_with_text_overlay_dkJxaT"
   ]
 }
