@@ -305,9 +305,9 @@
           "type": "image_with_text",
           "settings": {
             "image": "shopify://shop_images/Look3.12.jpg",
-            "subheading": "02",
-            "title": "The P.S. Pouch",
-            "content": "<p>Some things deserve a place of their own.</p><p>Meet the P.S. Pouch. &nbsp;The detachable companion to every Trapezoid Tote.</p>",
+            "subheading": "",
+            "title": "the non-negotiables",
+            "content": "<p>You own eleven lipsticks. &nbsp;But you carry one.</p><p>The P.S. Pouch is for the things you can't go anywhere without. &nbsp;You know the ones.</p>",
             "link_text": "Shop now",
             "link_url": "shopify://products/the-trapezoid-tote-brown",
             "link_style": "link"
