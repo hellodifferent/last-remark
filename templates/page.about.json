@@ -36,7 +36,7 @@
       "settings": {
         "color_scheme": "",
         "image_size": "md",
-        "image": "shopify://shop_images/Look3.13_1cf73e62-9f2e-4920-8f12-b4cb505d2a35.jpg",
+        "image": "shopify://shop_images/Look2.35.jpg",
         "allow_transparent_header": false,
         "reveal_on_scroll": true,
         "remove_vertical_spacing": true,
@@ -109,6 +109,7 @@
         "image-with-text-1",
         "image-with-text-2"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "image_position": "start",
@@ -124,7 +125,7 @@
         "heading_h4VetK": {
           "type": "heading",
           "settings": {
-            "text": "ROMANTICISE THE REALITY",
+            "text": "ROMANTICISE THE Routine",
             "heading_tag": "h5"
           }
         },
