@@ -293,9 +293,9 @@
           "type": "image_with_text",
           "settings": {
             "image": "shopify://shop_images/Look3.1.jpg",
-            "subheading": "01",
-            "title": "The Trapezoid Tote",
-            "content": "<p>Everything has a place. &nbsp;Life rarely does.</p><p>In Black and Espresso.</p>",
+            "subheading": "",
+            "title": "the inside",
+            "content": "<p>A sleeve for sunglasses. &nbsp;A leash for keys. &nbsp;</p><p>A holder for lipstick. &nbsp;A zipped pocket for everything you'd rather not explain.</p>",
             "link_text": "Shop now",
             "link_url": "shopify://products/the-trapezoid-tote-brown",
             "link_style": "link"
