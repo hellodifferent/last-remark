@@ -8818,7 +8818,13 @@ ul {
 }
 
 .product-gallery__carousel > .product-gallery__media:nth-child(1 of [data-media-type="image"]:not([hidden])) > img {
-  aspect-ratio: var(--product-gallery-short-image-ratio);
+  aspect-ratio: var(--product-gallery-first-image-mobile-ratio);
   height: auto;
   object-fit: cover;
+}
+
+@media screen and (min-width: 1000px) {
+  .product-gallery__carousel > .product-gallery__media:nth-child(1 of [data-media-type="image"]:not([hidden])) > img {
+    aspect-ratio: var(--product-gallery-first-image-desktop-ratio);
+  }
 }
