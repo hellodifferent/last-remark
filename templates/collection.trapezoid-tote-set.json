@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "collection-banner": {
@@ -18,13 +27,13 @@
         "reveal": true,
         "enable_parallax": true,
         "show_collection_title": true,
+        "title_override": "Trapezoid Tote Set",
         "show_collection_description": false,
         "show_breadcrumb": false,
         "content_width": "xs",
-        "text_alignment": "left",
+        "text_alignment": "center",
         "overlay_color": "#201e1e",
-        "overlay_opacity": 30,
-        "title_override": "Trapezoid Tote Set"
+        "overlay_opacity": 30
       }
     },
     "main": {
@@ -62,6 +71,7 @@
       "settings": {
         "color_scheme": "",
         "hide_product_information": false,
+        "product_title_prefix": "Trapezoid Tote set in",
         "product_card_sizing": "natural",
         "product_card_alignment": "start",
         "products_per_page": 48,
@@ -86,8 +96,7 @@
         "show_results_count": false,
         "show_filter_group_name": false,
         "show_filter_values_count": true,
-        "open_filters_by_default": false,
-        "product_title_prefix": "Trapezoid Tote set in"
+        "open_filters_by_default": false
       }
     }
   },
