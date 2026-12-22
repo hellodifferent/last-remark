@@ -137,11 +137,11 @@
 
             {%- if request.page_type == 'product' and context == 'main_product' -%}
               <h1 class="product-title {{ block.settings.heading_tag }}">
-                {{- product_title -}}
+                {%- render 'formatted-product-title', title: product_title -%}
               </h1>
             {%- else -%}
               <h2 class="product-title {{ block.settings.heading_tag }}">
-                <a href="{{ product.url }}">{{ product_title }}</a>
+                <a href="{{ product.url }}">{% render 'formatted-product-title', title: product_title %}</a>
               </h2>
             {%- endif -%}
 

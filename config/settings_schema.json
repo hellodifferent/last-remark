@@ -458,6 +458,25 @@
     ]
   },
   {
+    "name": "Product title formatting",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "product_title_break_enabled",
+        "label": "Enable title line-break rule",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "product_title_break_before",
+        "label": "Line break before",
+        "default": "in",
+        "info": "Moves the first whole-word phrase match and the rest of the title onto a new line. Applies to product headings and cards; capitalisation is preserved.",
+        "visible_if": "{{ settings.product_title_break_enabled }}"
+      }
+    ]
+  },
+  {
     "name": "t:theme_settings.product_card.name",
     "settings": [
       {

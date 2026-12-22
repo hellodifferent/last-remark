@@ -1,0 +1,31 @@
+{%- doc -%}
+  Format a displayed product title using the theme's optional line-break rule.
+  @param {string} title - the title to display
+{%- enddoc -%}
+{%- liquid
+  assign display_title = title | strip
+  assign break_phrase = settings.product_title_break_before | strip | downcase
+  assign before_break = ''
+  assign after_break = ''
+  if settings.product_title_break_enabled and break_phrase != blank
+    assign padded_title = display_title | downcase | prepend: ' ' | append: ' '
+    assign match_phrase = break_phrase | prepend: ' ' | append: ' '
+    if padded_title contains match_phrase
+      assign title_start = padded_title | split: match_phrase | first
+      assign prefix_length = title_start | size | minus: 1
+      if prefix_length > 0
+        assign before_break = display_title | slice: 0, prefix_length | strip
+        assign after_break = display_title | slice: prefix_length, 999 | strip
+        assign after_break_lowercase = after_break | downcase
+        if after_break_lowercase == break_phrase
+          assign after_break = ''
+        endif
+      endif
+    endif
+  endif
+-%}
+{%- if before_break != blank and after_break != blank -%}
+  {{- before_break | escape -}}<br>{{- after_break | escape -}}
+{%- else -%}
+  {{- display_title | escape -}}
+{%- endif -%}
