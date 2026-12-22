@@ -162,6 +162,9 @@
               class="product-gallery__media snap-center {% if media == default_media %}is-initial{% endif %}"
               data-media-type="{{ media.media_type }}"
               data-media-id="{{ media.id }}"
+              {% if media.media_type == 'image' %}
+                style="--product-gallery-short-image-ratio: {{ media.aspect_ratio | default: media.preview_image.aspect_ratio | divided_by: 0.9 }};"
+              {% endif %}
               role="group"
               aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: media.position, count: product.media.size }}"
               {% if filtered_indexes contains media.position %}

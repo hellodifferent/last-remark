@@ -8816,3 +8816,9 @@ ul {
   margin-block-start: .75rem;
   text-transform: none;
 }
+
+.product-gallery__carousel > .product-gallery__media:nth-child(1 of [data-media-type="image"]:not([hidden])) > img {
+  aspect-ratio: var(--product-gallery-short-image-ratio);
+  height: auto;
+  object-fit: cover;
+}
