@@ -81,6 +81,7 @@
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
+            "delivery_note": "Complimentary Australian delivery",
             "show_payment_button": false,
             "show_gift_card_recipient": true,
             "atc_button_background": "",
@@ -191,6 +192,8 @@
         "show_sticky_add_to_cart": true,
         "center_basic_info": false,
         "desktop_media_layout": "grid_2x_highlighted",
+        "first_image_height_desktop": 75,
+        "first_image_height_mobile": 75,
         "desktop_media_grid_gap": 0,
         "mobile_controls": "thumbnails",
         "enable_media_autoplay": true,
