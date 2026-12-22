@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "lookbook-archive",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}
