@@ -15,66 +15,63 @@
       </header>
     {%- endif -%}
     {%- if looks != blank -%}
-      {%- paginate looks by 50 -%}
-        {%- assign look_number = paginate.current_offset -%}
-        <div class="lookbook-archive__list">
-          {%- for look in looks -%}
-            {%- assign look_media = look.feature_image_video.value -%}
-            {%- if look_media.media_type == 'image' or look_media.media_type == 'video' -%}
-              {%- liquid
-                assign look_number = look_number | plus: 1
-                assign parity = look_number | modulo: 2
-                assign media_on_right = false
-                if parity == 0
+      {%- assign look_number = 0 -%}
+      <div class="lookbook-archive__list">
+        {%- for look in looks -%}
+          {%- assign look_media = look.feature_image_video.value -%}
+          {%- if look_media.media_type == 'image' or look_media.media_type == 'video' -%}
+            {%- liquid
+              assign look_number = look_number | plus: 1
+              assign parity = look_number | modulo: 2
+              assign media_on_right = false
+              if parity == 0
+                assign media_on_right = true
+              endif
+              if section.settings.first_media_side == 'right'
+                if media_on_right
+                  assign media_on_right = false
+                else
                   assign media_on_right = true
                 endif
-                if section.settings.first_media_side == 'right'
-                  if media_on_right
-                    assign media_on_right = false
-                  else
-                    assign media_on_right = true
-                  endif
-                endif
-                assign look_subheading = look.sub_heading.value | default: look.subheading.value
-                assign look_heading = look.heading.value
-                assign look_page = look.button_link.value
-                assign look_url = look_page.url
-                assign look_button_text = look.button_text.value
-                assign image_loading = 'lazy'
-                if forloop.first
-                  assign image_loading = 'eager'
-                endif
-                assign look_alt = look_media.alt | default: look_heading
-                assign video_group = 'lookbook-' | append: section.id
-              -%}
-              <article class="lookbook-archive__look {% if media_on_right %}lookbook-archive__look--reverse{% endif %}">
-                <div class="lookbook-archive__media">
-                  {%- if look_media.media_type == 'image' -%}
-                    {{- look_media.preview_image | image_url: width: 2000 | image_tag: loading: image_loading, widths: '320,480,640,800,1000,1200,1600,2000', sizes: '(min-width: 700px) 50vw, 100vw', alt: look_alt -}}
-                  {%- else -%}
-                    {%- render 'editorial-gallery-video', media: look_media, sizes: '(min-width: 700px) 50vw, 100vw', autoplay: section.settings.autoplay_videos, controls: false, muted: true, loop: true, group: video_group -%}
-                  {%- endif -%}
-                </div>
-                <div class="lookbook-archive__content">
-                  <p class="h6">{{ section.settings.look_label | escape }} {% if look_number < 10 %}0{% endif %}{{ look_number }}</p>
-                  {%- if look_subheading != blank -%}
-                    <p class="text-subdued">{{ look_subheading | escape }}</p>
-                  {%- endif -%}
-                  {%- if look_heading != blank -%}
-                    <h2 class="{{ section.settings.look_heading_style }}">{{ look_heading | escape }}</h2>
-                  {%- endif -%}
-                  {%- if look_url != blank and look_button_text != blank -%}
-                    <div class="lookbook-archive__button">
-                      {%- render 'button', content: look_button_text, href: look_url, style: 'link' -%}
-                    </div>
-                  {%- endif -%}
-                </div>
-              </article>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-        {%- render 'pagination', paginate: paginate -%}
-      {%- endpaginate -%}
+              endif
+              assign look_subheading = look.sub_heading.value | default: look.subheading.value
+              assign look_heading = look.heading.value
+              assign look_page = look.button_link.value
+              assign look_url = look_page.url
+              assign look_button_text = look.button_text.value
+              assign image_loading = 'lazy'
+              if forloop.first
+                assign image_loading = 'eager'
+              endif
+              assign look_alt = look_media.alt | default: look_heading
+              assign video_group = 'lookbook-' | append: section.id
+            -%}
+            <article class="lookbook-archive__look {% if media_on_right %}lookbook-archive__look--reverse{% endif %}">
+              <div class="lookbook-archive__media">
+                {%- if look_media.media_type == 'image' -%}
+                  {{- look_media.preview_image | image_url: width: 2000 | image_tag: loading: image_loading, widths: '320,480,640,800,1000,1200,1600,2000', sizes: '(min-width: 700px) 50vw, 100vw', alt: look_alt -}}
+                {%- else -%}
+                  {%- render 'editorial-gallery-video', media: look_media, sizes: '(min-width: 700px) 50vw, 100vw', autoplay: section.settings.autoplay_videos, controls: false, muted: true, loop: true, group: video_group -%}
+                {%- endif -%}
+              </div>
+              <div class="lookbook-archive__content">
+                <p class="h6">{{ section.settings.look_label | escape }} {% if look_number < 10 %}0{% endif %}{{ look_number }}</p>
+                {%- if look_subheading != blank -%}
+                  <p class="text-subdued">{{ look_subheading | escape }}</p>
+                {%- endif -%}
+                {%- if look_heading != blank -%}
+                  <h2 class="{{ section.settings.look_heading_style }}">{{ look_heading | escape }}</h2>
+                {%- endif -%}
+                {%- if look_url != blank and look_button_text != blank -%}
+                  <div class="lookbook-archive__button">
+                    {%- render 'button', content: look_button_text, href: look_url, style: 'link' -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
     {%- elsif request.design_mode -%}
       <p class="text-subdued">{{ section.settings.empty_message | escape }}</p>
     {%- endif -%}
@@ -90,7 +87,7 @@
     {"type": "color_scheme", "id": "color_scheme", "label": "t:global.colors.scheme", "default": "scheme-1"},
     {"type": "text", "id": "title", "label": "Page heading", "default": "Lookbooks"},
     {"type": "select", "id": "heading_style", "label": "Page heading size", "options": [{"value":"h2","label":"Large"},{"value":"h3","label":"Medium"},{"value":"h6","label":"Small"}], "default":"h6"},
-    {"type": "metaobject_list", "id": "looks", "label": "Lookbooks in display order", "metaobject_type": "lookbooks", "limit": 50, "info": "Select entries in display order. Leave blank to use all published Lookbooks entries. Enable storefront access on the Lookbooks definition."},
+    {"type": "metaobject_list", "id": "looks", "label": "Lookbooks in display order", "metaobject_type": "lookbooks", "limit": 50, "info": "Select entries in display order. Leave blank to use up to 50 published Lookbooks entries. Enable storefront access on the Lookbooks definition."},
     {"type": "paragraph", "content": "Uses feature_image_video, sub_heading (or subheading), heading, button_text, and button_link. Button Link uses your Page field; entries do not need their own pages."},
     {"type": "text", "id": "look_label", "label": "Number label", "default": "Look"},
     {"type": "select", "id": "first_media_side", "label": "First media position", "options": [{"value":"left","label":"Left"},{"value":"right","label":"Right"}], "default":"left"},
