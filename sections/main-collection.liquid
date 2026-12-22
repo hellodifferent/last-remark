@@ -367,13 +367,13 @@
                         echo '<div class="collection-editorial-split">'
                           render 'collection-promo-block', block: split_block, reveal: true, mobile_position: current_position
                           echo '<div class="collection-editorial-split__products">'
-                            render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: current_position, hide_product_information: section.settings.hide_product_information, stacked: true, collection_mobile_position: current_position
-                            render 'product-card', product: next_product, reveal: settings.stagger_products_apparition, position: next_position, hide_product_information: section.settings.hide_product_information, stacked: true, collection_mobile_position: next_position
+                            render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: current_position, hide_product_information: section.settings.hide_product_information, stacked: true, collection_mobile_position: current_position, title_prefix_to_remove: section.settings.product_title_prefix
+                            render 'product-card', product: next_product, reveal: settings.stagger_products_apparition, position: next_position, hide_product_information: section.settings.hide_product_information, stacked: true, collection_mobile_position: next_position, title_prefix_to_remove: section.settings.product_title_prefix
                           echo '</div>'
                         echo '</div>'
                         assign skip_next_product = true
                       else
-                        render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: current_position, hide_product_information: section.settings.hide_product_information, stacked: true, collection_mobile_position: current_position
+                        render 'product-card', product: product, reveal: settings.stagger_products_apparition, position: current_position, hide_product_information: section.settings.hide_product_information, stacked: true, collection_mobile_position: current_position, title_prefix_to_remove: section.settings.product_title_prefix
                       endif
                     endfor
                   %}
@@ -406,6 +406,12 @@
       "id": "hide_product_information",
       "label": "t:global.product_list.hide_product_information",
       "info": "t:global.product_list.hide_product_information_collection_info"
+    },
+    {
+      "type": "text",
+      "id": "product_title_prefix",
+      "label": "Product title prefix to remove",
+      "info": "Removes this text only from the beginning of card titles in this collection template. Matching ignores capitalisation. Product names elsewhere stay unchanged."
     },
     {
       "type": "header",

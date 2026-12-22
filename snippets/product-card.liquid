@@ -13,12 +13,28 @@
   @param {boolean} [show_swatches] - show or not the swatches. The swatch type is inferred from setting, and will default to true if nothing is set
   @param {boolean} [hide_product_information] - if set to true, all content (vendor, badge, title...) are not rendered, to create image-based grid
   @param {string} [quick_buy_context] - a unique text to dissociate quick buy if the same product is embedded multiple times
+  @param {string} [title_prefix_to_remove] - optional leading text to omit from the displayed card title
   @param {number} [collection_mobile_position] - product position for collection mobile ordering
   @param {object} [section]
   @param {object} [block]
 {%- enddoc -%}
 
 {%- liquid
+  assign card_title = product.title
+  assign title_prefix = title_prefix_to_remove | strip
+  if title_prefix != blank
+    assign prefix_length = title_prefix | size
+    assign prefix_lowercase = title_prefix | downcase
+    assign product_title_trimmed = product.title | strip
+    assign title_start = product_title_trimmed | slice: 0, prefix_length | downcase
+    assign next_character = product_title_trimmed | slice: prefix_length, 1
+    if title_start == prefix_lowercase and next_character == ' '
+      assign colour_title = product_title_trimmed | slice: prefix_length, 999 | strip
+      if colour_title != blank
+        assign card_title = colour_title
+      endif
+    endif
+  endif
   if hide_product_information
     assign show_badges = false
     assign show_rating = false
@@ -169,7 +185,7 @@
                 {% endif %}
                 data-instant
               >
-                {{- product.title -}}
+                {{- card_title | escape -}}
               </a>
             {%- endif -%}
 

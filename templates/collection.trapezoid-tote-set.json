@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "collection-banner": {
+      "type": "collection-banner",
+      "custom_css": [
+        "h1 {font-size: 13px;}"
+      ],
+      "settings": {
+        "use_custom_vertical_padding": true,
+        "desktop_padding_top": 24,
+        "desktop_padding_bottom": 24,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 16,
+        "color_scheme": "scheme-1",
+        "image_size": "auto",
+        "allow_transparent_header": false,
+        "show_image": false,
+        "reveal": true,
+        "enable_parallax": true,
+        "show_collection_title": true,
+        "show_collection_description": false,
+        "show_breadcrumb": false,
+        "content_width": "xs",
+        "text_alignment": "left",
+        "overlay_color": "#201e1e",
+        "overlay_opacity": 30,
+        "title_override": "Trapezoid Tote Set"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "push_promo_aWQh66": {
+          "type": "push_promo",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "bordered": false,
+            "position": 1,
+            "desktop_layout": "grid",
+            "mobile_placement": "after",
+            "size": "1",
+            "mobile_size": "full",
+            "aspect_ratio": "9 / 16",
+            "mobile_aspect_ratio": "auto",
+            "media_type": "video",
+            "video": "shopify://files/videos/S9-WALK MONTAGE.mp4",
+            "overlay_color": "rgba(0,0,0,0)",
+            "content_position": "align-self-center",
+            "alignment": "center",
+            "subheading": "",
+            "heading": "",
+            "heading_tag": "h4",
+            "style": "solid",
+            "link_text": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "push_promo_aWQh66"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "hide_product_information": false,
+        "product_card_sizing": "natural",
+        "product_card_alignment": "start",
+        "products_per_page": 48,
+        "use_custom_columns": true,
+        "custom_desktop_columns": 3,
+        "custom_tablet_columns": 3,
+        "custom_mobile_columns": 1,
+        "products_per_row_mobile": "1",
+        "products_size_desktop": "medium",
+        "show_grid_mode_selector": false,
+        "horizontal_spacing_factor": 0.2,
+        "vertical_spacing_factor": 1,
+        "custom_grid_gaps": true,
+        "desktop_column_gap": 32,
+        "desktop_row_gap": 24,
+        "mobile_column_gap": 10,
+        "mobile_row_gap": 34,
+        "filter_layout": "drawer",
+        "quick_links_menu": "",
+        "show_sort_by": false,
+        "show_filters": false,
+        "show_results_count": false,
+        "show_filter_group_name": false,
+        "show_filter_values_count": true,
+        "open_filters_by_default": false,
+        "product_title_prefix": "Trapezoid Tote set in"
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "main"
+  ]
+}
