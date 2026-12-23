@@ -8767,6 +8767,26 @@ ul {
   text-align: start;
 }
 
+.footer__aside .payment-methods {
+  grid-column: 1 / -1;
+  order: 2;
+  justify-self: center;
+  justify-content: center;
+  gap: .375rem;
+  max-width: 100%;
+}
+
+.footer__aside .payment-methods li {
+  display: flex;
+}
+
+.footer__aside .payment-methods svg {
+  display: block;
+  width: 30px;
+  height: auto;
+  filter: grayscale(1);
+}
+
 .footer__policy-links {
   display: flex;
   flex-wrap: wrap;
