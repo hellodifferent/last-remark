@@ -74,3 +74,19 @@
     grid-row: 1;
   }
 }
+
+.lookbook-archive--original .lookbook-archive__media {
+  aspect-ratio: var(--lookbook-native-ratio, .7);
+}
+
+.lookbook-archive--original .lookbook-archive__media img,
+.lookbook-archive--original .lookbook-archive__media video {
+  object-fit: contain;
+}
+
+@media screen and (min-width: 700px) {
+  .lookbook-archive--original .lookbook-archive__media {
+    width: min(100%, calc(min(var(--lookbook-desktop-height, 640px), 75svh) * var(--lookbook-native-ratio, .7)));
+    justify-self: center;
+  }
+}

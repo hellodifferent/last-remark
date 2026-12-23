@@ -322,7 +322,7 @@
         "color_scheme": "scheme-1",
         "image_position": "start",
         "text_alignment": "center",
-        "heading_tag": "h3",
+        "heading_tag": "h5",
         "overlay_color": "#ffffff",
         "overlay_opacity": 0
       }

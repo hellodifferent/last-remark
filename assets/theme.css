@@ -8862,3 +8862,7 @@ ul {
     aspect-ratio: var(--product-gallery-first-image-desktop-ratio);
   }
 }
+
+.product-title__colour {
+  font-size: .875em;
+}

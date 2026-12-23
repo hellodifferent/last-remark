@@ -7,7 +7,7 @@
   assign archive_heading = section.settings.title | default: page.title
   assign color_scheme_hash = section.settings.color_scheme.settings.background_gradient | default: section.settings.color_scheme.settings.background | md5
 -%}
-<div class="lookbook-archive section-spacing section-spacing--tight color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }}" style="--lookbook-media-ratio: {{ section.settings.media_ratio }}; --lookbook-row-gap: {{ section.settings.row_gap }}px">
+<div class="lookbook-archive {% if section.settings.original_proportions %}lookbook-archive--original{% endif %} section-spacing section-spacing--tight color-scheme color-scheme--{{ section.settings.color_scheme.id }} color-scheme--bg-{{ color_scheme_hash }}" style="--lookbook-media-ratio: {{ section.settings.media_ratio }}; --lookbook-row-gap: {{ section.settings.row_gap }}px; --lookbook-desktop-height: {{ section.settings.desktop_media_height }}px">
   <div class="container">
     {%- if archive_heading != blank -%}
       <header class="lookbook-archive__header">
@@ -47,7 +47,7 @@
               assign video_group = 'lookbook-' | append: section.id
             -%}
             <article class="lookbook-archive__look {% if media_on_right %}lookbook-archive__look--reverse{% endif %}">
-              <div class="lookbook-archive__media">
+              <div class="lookbook-archive__media" style="--lookbook-native-ratio: {{ look_media.aspect_ratio | default: look_media.preview_image.aspect_ratio | default: 0.7 }}">
                 {%- if look_media.media_type == 'image' -%}
                   {{- look_media.preview_image | image_url: width: 2000 | image_tag: loading: image_loading, widths: '320,480,640,800,1000,1200,1600,2000', sizes: '(min-width: 700px) 50vw, 100vw', alt: look_alt -}}
                 {%- else -%}
@@ -92,6 +92,8 @@
     {"type": "text", "id": "look_label", "label": "Number label", "default": "Look"},
     {"type": "select", "id": "first_media_side", "label": "First media position", "options": [{"value":"left","label":"Left"},{"value":"right","label":"Right"}], "default":"left"},
     {"type": "select", "id": "look_heading_style", "label": "Look heading size", "options": [{"value":"h2","label":"Large"},{"value":"h3","label":"Medium"},{"value":"h4","label":"Small"}], "default":"h3"},
+    {"type": "checkbox", "id": "original_proportions", "label": "Show complete images and videos", "default": true},
+    {"type": "range", "id": "desktop_media_height", "label": "Maximum desktop media height", "min": 320, "max": 900, "step": 20, "unit": "px", "default": 640},
     {"type": "select", "id": "media_ratio", "label": "Media aspect ratio", "options": [{"value":"0.7","label":"Portrait (0.7)"},{"value":"0.8","label":"Portrait (4:5)"},{"value":"1","label":"Square"}], "default":"0.7"},
     {"type": "range", "id": "row_gap", "label": "Space between looks", "min":24, "max":160, "step":8, "unit":"px", "default":80},
     {"type": "checkbox", "id": "autoplay_videos", "label": "Autoplay videos (muted)", "default": true},

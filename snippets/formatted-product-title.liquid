@@ -1,10 +1,16 @@
 {%- doc -%}
   Format a displayed product title using the theme's optional line-break rule.
   @param {string} title - the title to display
+  @param {boolean} [card] - use compact colour styling on product cards
 {%- enddoc -%}
 {%- liquid
   assign display_title = title | strip
   assign break_phrase = settings.product_title_break_before | strip | downcase
+  assign tote_prefix = display_title | downcase | slice: 0, 22
+  assign tote_colour = ''
+  if card and tote_prefix == 'trapezoid tote set in '
+    assign tote_colour = display_title | slice: 22, 999 | strip
+  endif
   assign before_break = ''
   assign after_break = ''
   if settings.product_title_break_enabled and break_phrase != blank
@@ -24,7 +30,9 @@
     endif
   endif
 -%}
-{%- if before_break != blank and after_break != blank -%}
+{%- if tote_colour != blank -%}
+  {{- display_title | slice: 0, 18 | strip | escape -}}<br><span class="product-title__colour">{{- tote_colour | escape -}}</span>
+{%- elsif before_break != blank and after_break != blank -%}
   {{- before_break | escape -}}<br>{{- after_break | escape -}}
 {%- else -%}
   {{- display_title | escape -}}
