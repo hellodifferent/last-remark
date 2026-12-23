@@ -1,9 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "lookbook-archive",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "title": "Lookbooks",
+        "heading_style": "h6",
+        "looks": [],
+        "look_label": "Look",
+        "first_media_side": "left",
+        "look_heading_style": "h3",
+        "media_ratio": "0.8",
+        "row_gap": 80,
+        "autoplay_videos": true,
+        "empty_message": "Add published Lookbooks entries, or select entries above to set their order."
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
