@@ -8864,5 +8864,9 @@ ul {
 }
 
 .product-title__colour {
-  font-size: .875em;
+  font-size: inherit;
+}
+
+.product-title:has(.product-title__colour) {
+  line-height: 1.25;
 }
