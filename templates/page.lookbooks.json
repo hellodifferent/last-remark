@@ -19,7 +19,7 @@
         "look_label": "Look",
         "first_media_side": "left",
         "look_heading_style": "h3",
-        "media_ratio": "0.8",
+        "media_ratio": "0.7",
         "row_gap": 80,
         "autoplay_videos": true,
         "empty_message": "Add published Lookbooks entries, or select entries above to set their order."
