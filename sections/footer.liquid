@@ -258,6 +258,14 @@
           {%- if section.settings.show_powered_by_shopify -%}{{ powered_by_link }}{%- endif -%}
         </p>
 
+        {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+          <ul class="payment-methods unstyled-list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{- type | payment_type_svg_tag -}}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
           {%- if section.settings.show_policy_links -%}
             {%- capture policy_links -%}
               {%- if section.settings.policy_menu.links.size > 0 -%}
@@ -279,13 +287,7 @@
           {%- endif -%}
         </div>
 
-        {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
-          <ul class="payment-methods unstyled-list">
-            {%- for type in shop.enabled_payment_types -%}
-              <li>{{- type | payment_type_svg_tag -}}</li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
+
       </div>
     </div>
   </div>
