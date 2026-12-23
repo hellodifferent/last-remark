@@ -68,6 +68,9 @@
         "heading_GHpkUP",
         "richtext_PCbg4U"
       ],
+      "custom_css": [
+        "* {--section-vertical-spacing: 48px !important; }"
+      ],
       "name": "t:sections.rich_text.presets.rich_text.name",
       "settings": {
         "color_scheme": "",
