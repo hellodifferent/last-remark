@@ -337,15 +337,23 @@
             "heading_tag": "h4"
           }
         },
+        "heading_3K63hL": {
+          "type": "heading",
+          "settings": {
+            "text": "",
+            "heading_tag": "h6"
+          }
+        },
         "richtext_kNRkRF": {
           "type": "richtext",
           "settings": {
-            "content": ""
+            "content": "<p>Pack for the day. Leave room for what happens instead.</p>"
           }
         }
       },
       "block_order": [
         "heading_7Y7eQ8",
+        "heading_3K63hL",
         "richtext_kNRkRF"
       ],
       "name": "t:sections.image_with_text_overlay.presets.image_with_text_overlay.name",
