@@ -81,7 +81,7 @@
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "delivery_note": "Complementary Australian Delivery",
+            "delivery_note": "Complimentary Australian Delivery",
             "show_payment_button": false,
             "show_gift_card_recipient": true,
             "atc_button_background": "",
